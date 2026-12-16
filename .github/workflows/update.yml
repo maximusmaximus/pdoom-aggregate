@@ -1,0 +1,57 @@
+name: Daily P(doom) Update
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and update data
+        run: |
+          python - << 'PY'
+          import json, requests, datetime
+          from pathlib import Path
+          today = datetime.date.today().isoformat()
+          # Fetch pdoomtracker history
+          try:
+              r = requests.get('https://pdoomtracker.com/api/v1/history', timeout=30)
+              hist = r.json()
+              latest = hist['points'][-1] if hist.get('points') else {}
+              tracker_pct = latest.get('pdoom_pct', 23)
+          except Exception as e:
+              tracker_pct = 23
+              print(e)
+          # Simple central: use tracker as primary for now, or average with placeholders
+          central = round(tracker_pct)
+          current = {
+              "updated": today,
+              "central_pct": central,
+              "metrics": [
+                  {"name": "p(doom) Tracker", "value": f"{tracker_pct}%", "rating": "High transparency / Frequent", "source": "https://pdoomtracker.com/"},
+                  {"name": "Dial of Doom (models by 2050)", "value": "~20%", "rating": "Daily model poll / Medium", "source": "https://dialofdoom.com/"},
+                  {"name": "Manifold market (by 2100)", "value": "~14%", "rating": "Live market / Medium", "source": "https://manifold.markets/"},
+                  {"name": "pdoomstatus.com", "value": "Individual range", "rating": "Sourced / No average", "source": "https://pdoomstatus.com/"}
+              ]
+          }
+          Path('data/current.json').write_text(json.dumps(current, indent=2))
+          # Append to history
+          hist_path = Path('data/history.json')
+          history = json.loads(hist_path.read_text()) if hist_path.exists() else []
+          if not history or history[-1]['date'] != today:
+              history.append({"date": today, "central_pct": central})
+              hist_path.write_text(json.dumps(history, indent=2))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "Daily update $(date -u +%Y-%m-%d)"
+          git push

@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-15",
+  "central_pct": 23,
+  "metrics": [
+    {"name": "p(doom) Tracker", "value": "23%", "rating": "High transparency / Frequent", "source": "https://pdoomtracker.com/"},
+    {"name": "Dial of Doom (models by 2050)", "value": "~20%", "rating": "Daily model poll / Medium", "source": "https://dialofdoom.com/"},
+    {"name": "Manifold market (by 2100)", "value": "~14%", "rating": "Live market / Medium", "source": "https://manifold.markets/"},
+    {"name": "pdoomstatus.com", "value": "Individual range", "rating": "Sourced / No average", "source": "https://pdoomstatus.com/"}
+  ]
+}
