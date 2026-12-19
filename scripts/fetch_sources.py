@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import hashlib
 import html
 import io
 import json
@@ -915,8 +916,9 @@ def build_quotes(
         })
 
     for item in dod.get("recent_news_items", [])[:6]:
+        headline_digest = hashlib.sha256((item.get("headline") or "").encode("utf-8")).hexdigest()[:8]
         quotes.append({
-            "id": f"news-{item.get('date', '')}-{abs(hash(item.get('headline', ''))) % 10000}",
+            "id": f"news-{item.get('date', '')}-{headline_digest}",
             "kind": "signal",
             "category": "news_driver",
             "category_label": f"News Driver ({item.get('category', 'AI')})",

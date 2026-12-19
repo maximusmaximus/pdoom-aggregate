@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T03:14:02+00:00",
+  "generated_at": "2026-12-19T03:15:23+00:00",
   "updated": "2026-12-19",
   "count": 61,
   "quotes": [
@@ -145,7 +145,7 @@
       "tracker_url": "https://dialofdoom.com/"
     },
     {
-      "id": "news-2026-12-11-7268",
+      "id": "news-2026-12-11-3e0da26a",
       "kind": "signal",
       "category": "news_driver",
       "category_label": "News Driver (capabilities)",
@@ -165,7 +165,7 @@
       "tracker_url": "https://dialofdoom.com/with-news/"
     },
     {
-      "id": "news-2026-12-10-3199",
+      "id": "news-2026-12-10-a7d9fe42",
       "kind": "signal",
       "category": "news_driver",
       "category_label": "News Driver (safety)",
@@ -185,7 +185,7 @@
       "tracker_url": "https://dialofdoom.com/with-news/"
     },
     {
-      "id": "news-2026-12-10-5539",
+      "id": "news-2026-12-10-5db3d992",
       "kind": "signal",
       "category": "news_driver",
       "category_label": "News Driver (military)",
@@ -205,7 +205,7 @@
       "tracker_url": "https://dialofdoom.com/with-news/"
     },
     {
-      "id": "news-2026-12-09-4707",
+      "id": "news-2026-12-09-a17f85e3",
       "kind": "signal",
       "category": "news_driver",
       "category_label": "News Driver (industry)",
@@ -245,7 +245,7 @@
       "tracker_url": "https://pdoomtracker.com/"
     },
     {
-      "id": "news-2026-12-05-7987",
+      "id": "news-2026-12-05-6b4cc1bd",
       "kind": "signal",
       "category": "news_driver",
       "category_label": "News Driver (safety)",
@@ -265,7 +265,7 @@
       "tracker_url": "https://dialofdoom.com/with-news/"
     },
     {
-      "id": "news-2026-12-04-1031",
+      "id": "news-2026-12-04-401e38bf",
       "kind": "signal",
       "category": "news_driver",
       "category_label": "News Driver (industry)",
