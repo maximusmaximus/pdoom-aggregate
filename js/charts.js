@@ -7,6 +7,8 @@
   let historyChart = null;
   let horizonChart = null;
   let divergenceChart = null;
+  let outcomesChart = null;
+  let outcomesChartMode = null;
 
   const baseGridColor = "rgba(148, 163, 184, 0.12)";
   const baseTickColor = "#98a6c2";
@@ -282,9 +284,138 @@
     });
   }
 
+  function renderOutcomesChart(canvas, currentData, historyData, state) {
+    if (!canvas || typeof Chart === "undefined") return;
+    const mode = state.outcomesMode === "trend" ? "trend" : "models";
+
+    const outcomeDefs = [
+      { key: "extinction", label: "Extinction (>90% dead)", color: "#ef4444", isDoom: true },
+      { key: "mass_casualties", label: "Mass Casualties (>10% dead)", color: "#f97316", isDoom: true },
+      { key: "subjugation", label: "AI Subjugation", color: "#ec4899", isDoom: true },
+      { key: "zookeeper", label: "Zookeeper / Disempowerment", color: "#eab308", isDoom: true },
+      { key: "concentrated", label: "Concentrated Power", color: "#8b5cf6", isDoom: false },
+      { key: "muddling", label: "Muddling Through", color: "#64748b", isDoom: false },
+      { key: "abundance", label: "Shared Abundance", color: "#22c55e", isDoom: false },
+      { key: "other", label: "Other", color: "#334155", isDoom: false },
+    ];
+
+    let labels = [];
+    let datasets = [];
+
+    if (mode === "trend") {
+      const days = ((historyData && historyData.days) || []).filter(
+        (d) => d.dialofdoom && d.dialofdoom.abundance != null
+      );
+      const sliced = state.rangeDays > 0 ? days.slice(-state.rangeDays) : days;
+      labels = sliced.map((d) => d.date);
+      datasets = outcomeDefs.map((od) => ({
+        label: od.label,
+        data: sliced.map((d) => (d.dialofdoom && d.dialofdoom[od.key]) || 0),
+        backgroundColor:
+          od.isDoom && !state.scenarios[od.key] ? "rgba(100, 116, 139, 0.22)" : od.color,
+        borderColor: "#080b11",
+        borderWidth: 0.5,
+      }));
+    } else {
+      const models = currentData.dial_models || [];
+      const medianMap = {};
+      (currentData.scenarios || []).forEach((s) => {
+        medianMap[s.id] = state.includeNews ? s.news_dod_pct : s.dod_pct;
+      });
+      (currentData.non_doom_outcomes || []).forEach((o) => {
+        medianMap[o.id] = state.includeNews && o.news_dod_pct != null ? o.news_dod_pct : o.dod_pct;
+      });
+
+      const rows = [
+        {
+          name: state.includeNews ? "7-Model Median (+News)" : "7-Model Median",
+          scenarios: medianMap,
+        },
+        ...models.map((m) => ({
+          name: m.model.split("/").pop(),
+          scenarios:
+            state.includeNews && m.with_news_scenarios && Object.keys(m.with_news_scenarios).length
+              ? m.with_news_scenarios
+              : m.scenarios || {},
+        })),
+      ];
+
+      labels = rows.map((r) => r.name);
+      datasets = outcomeDefs.map((od) => ({
+        label: od.label,
+        data: rows.map((r) => (r.scenarios && r.scenarios[od.key]) || 0),
+        backgroundColor:
+          od.isDoom && !state.scenarios[od.key] ? "rgba(100, 116, 139, 0.22)" : od.color,
+        borderColor: "#080b11",
+        borderWidth: 1,
+      }));
+    }
+
+    if (outcomesChart && outcomesChartMode === mode) {
+      outcomesChart.data.labels = labels;
+      outcomesChart.data.datasets = datasets;
+      outcomesChart.update("active");
+      return;
+    }
+
+    if (outcomesChart) {
+      outcomesChart.destroy();
+      outcomesChart = null;
+    }
+    outcomesChartMode = mode;
+
+    const isHorizontal = mode === "models";
+    outcomesChart = new Chart(canvas.getContext("2d"), {
+      type: "bar",
+      data: { labels, datasets },
+      options: {
+        indexAxis: isHorizontal ? "y" : "x",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: { color: "#cbd5e1", boxWidth: 12, font: { size: 11 } },
+          },
+          tooltip: {
+            backgroundColor: "#0f172a",
+            borderColor: "#334155",
+            borderWidth: 1,
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${isHorizontal ? ctx.parsed.x : ctx.parsed.y}%`,
+            },
+          },
+        },
+        scales: {
+          x: {
+            stacked: true,
+            min: isHorizontal ? 0 : undefined,
+            max: isHorizontal ? 105 : undefined,
+            ticks: {
+              color: baseTickColor,
+              maxTicksLimit: isHorizontal ? 6 : 8,
+              callback: isHorizontal ? (v) => `${v}%` : undefined,
+            },
+            grid: { color: baseGridColor },
+          },
+          y: {
+            stacked: true,
+            min: isHorizontal ? undefined : 0,
+            max: isHorizontal ? undefined : 105,
+            ticks: {
+              color: isHorizontal ? "#e2e8f0" : baseTickColor,
+              callback: isHorizontal ? undefined : (v) => `${v}%`,
+            },
+            grid: { color: baseGridColor },
+          },
+        },
+      },
+    });
+  }
+
   global.PdoomCharts = {
     renderHistoryChart,
     renderHorizonChart,
     renderDivergenceChart,
+    renderOutcomesChart,
   };
 })(window);

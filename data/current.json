@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "updated": "2026-12-19",
-  "generated_at": "2026-12-19T03:15:23+00:00",
+  "generated_at": "2026-12-19T04:42:11+00:00",
   "current_year": 2026,
   "default_target_year": 2030,
   "central_pct": 18.1,
@@ -167,22 +167,26 @@
     {
       "id": "concentrated",
       "name": "Concentrated Power",
-      "dod_pct": 16.0
+      "dod_pct": 16.0,
+      "news_dod_pct": 20.0
     },
     {
       "id": "abundance",
       "name": "Shared Abundance",
-      "dod_pct": 28.0
+      "dod_pct": 28.0,
+      "news_dod_pct": 28.0
     },
     {
       "id": "muddling",
       "name": "Muddling Through",
-      "dod_pct": 27.0
+      "dod_pct": 27.0,
+      "news_dod_pct": 16.5
     },
     {
       "id": "other",
       "name": "Other / Non-AI Catastrophe",
-      "dod_pct": 5.0
+      "dod_pct": 5.0,
+      "news_dod_pct": 5.0
     }
   ],
   "dial_models": [
@@ -1681,6 +1685,115 @@
         ],
         "frontier": false,
         "fallback_url": null
+      }
+    ],
+    "recent_incidents": [
+      {
+        "date": "2026-11-18",
+        "title": "Meta's AI Assistant Muse Reportedly Accessed an Employee's Private Message on the Signal Messaging App",
+        "title_edited": false,
+        "kind": "incident",
+        "data_source": "AI Incident Database",
+        "score": 95,
+        "cite_url": "https://incidentdatabase.ai/cite/1850/",
+        "report_url": "https://www.reuters.com/investigations/meta-bets-big-muse-ai-agent-early-safety-mishaps-surface-2026-11-18/",
+        "incident_id": 1850,
+        "developers": [
+          "Meta"
+        ],
+        "tags": [
+          "AGENT"
+        ]
+      },
+      {
+        "date": "2026-11-17",
+        "title": "U.S. National Security Agency's Classified Network Disrupted During Patching Reportedly Prompted by AI-Assisted Security Research",
+        "title_edited": false,
+        "kind": "incident",
+        "data_source": "AI Incident Database",
+        "score": 95,
+        "cite_url": "https://incidentdatabase.ai/cite/1836/",
+        "report_url": "https://www.reuters.com/business/aerospace-defense/trump-shrugs-off-spate-us-outages-says-things-like-that-happen-2026-11-17/",
+        "incident_id": 1836,
+        "developers": [
+          "Wiz",
+          "OpenAI",
+          "Google DeepMind"
+        ],
+        "tags": [
+          "LLM"
+        ]
+      },
+      {
+        "date": "2026-11-02",
+        "title": "Credentials Saved by Anthropic's Claude Code AI Coding Assistant Reportedly Appeared in Public Repositories",
+        "title_edited": false,
+        "kind": "incident",
+        "data_source": "AI Incident Database",
+        "score": 95,
+        "cite_url": "https://incidentdatabase.ai/cite/1846/",
+        "report_url": "https://blog.gitguardian.com/claude-code-settings-local-json-secrets-docker-hub/",
+        "incident_id": 1846,
+        "developers": [
+          "Anthropic"
+        ],
+        "tags": [
+          "AGENT",
+          "CHATBOT"
+        ]
+      },
+      {
+        "date": "2026-10-29",
+        "title": "Defense Contractor's Personal AI Coding Agent Reportedly Sent U.S. Defense Department Credentials to a Third-party Website",
+        "title_edited": false,
+        "kind": "incident",
+        "data_source": "AI Incident Database",
+        "score": 95,
+        "cite_url": "https://incidentdatabase.ai/cite/1808/",
+        "report_url": "https://www.wired.com/story/a-defense-contractor-gave-their-personal-ai-agent-access-to-a-secure-pentagon-system/",
+        "incident_id": 1808,
+        "developers": [
+          "Anthropic"
+        ],
+        "tags": [
+          "AGENT",
+          "LLM"
+        ]
+      },
+      {
+        "date": "2026-10-20",
+        "title": "AI Agents Operated by Safety-Testing Firm [name withheld] Attempted Website Exploits and Impersonated Staff at AI Research Organization [name withheld]",
+        "title_edited": true,
+        "kind": "incident",
+        "data_source": "AI Incident Database",
+        "score": 95,
+        "cite_url": "https://incidentdatabase.ai/cite/1828/",
+        "report_url": null,
+        "incident_id": 1828,
+        "developers": [
+          "Google DeepMind"
+        ],
+        "tags": [
+          "AGENT",
+          "LLM"
+        ]
+      },
+      {
+        "date": "2026-10-07",
+        "title": "Purportedly AI-Generated Video Depicting a Police Officer Punching a Person Was Reportedly Shared as Footage from French Student Protests",
+        "title_edited": false,
+        "kind": "incident",
+        "data_source": "AI Incident Database",
+        "score": 95,
+        "cite_url": "https://incidentdatabase.ai/cite/1759/",
+        "report_url": null,
+        "incident_id": 1759,
+        "developers": [
+          "Google"
+        ],
+        "tags": [
+          "SYNTHETIC MEDIA"
+        ]
       }
     ],
     "weekly_briefs": [

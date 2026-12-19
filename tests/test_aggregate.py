@@ -102,6 +102,11 @@ class GeneratedDataIntegrityTests(unittest.TestCase):
         validate_current(current)
         validate_history(history)
         validate_quotes(quotes)
+        ctx = current.get("context_indicators", {})
+        self.assertIn("recent_incidents", ctx)
+        dod_days = [d for d in history["days"] if d.get("dialofdoom")]
+        self.assertTrue(len(dod_days) > 0)
+        self.assertIn("abundance", dod_days[-1]["dialofdoom"])
 
 
 if __name__ == "__main__":

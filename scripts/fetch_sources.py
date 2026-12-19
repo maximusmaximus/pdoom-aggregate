@@ -1005,15 +1005,20 @@ def build_history(
 
         dod_day = dod_by_day.get(day)
         if dod_day:
+            scen_meds = dod_day.get("scenario_medians", {})
             dod_block = {
                 "median": dod_day.get("median_pct"),
-                "extinction": dod_day.get("scenario_medians", {}).get("extinction"),
-                "mass_casualties": dod_day.get("scenario_medians", {}).get("mass_casualties"),
-                "subjugation": dod_day.get("scenario_medians", {}).get("subjugation"),
-                "zookeeper": dod_day.get("scenario_medians", {}).get("zookeeper"),
+                "extinction": scen_meds.get("extinction"),
+                "mass_casualties": scen_meds.get("mass_casualties"),
+                "subjugation": scen_meds.get("subjugation"),
+                "zookeeper": scen_meds.get("zookeeper"),
+                "concentrated": scen_meds.get("concentrated"),
+                "abundance": scen_meds.get("abundance"),
+                "muddling": scen_meds.get("muddling"),
+                "other": scen_meds.get("other"),
             }
             last_dod = dod_block
-        elif prev_day.get("dialofdoom"):
+        elif prev_day.get("dialofdoom") and "abundance" in prev_day.get("dialofdoom", {}):
             dod_block = prev_day.get("dialofdoom")
             last_dod = dod_block
         else:
@@ -1238,11 +1243,12 @@ def main() -> None:
         },
     ]
 
+    news_scen_meds = dialofdoom.get("latest_news", {}).get("scenario_medians", {})
     non_doom_outcomes = [
-        {"id": "concentrated", "name": "Concentrated Power", "dod_pct": dod_scenarios.get("concentrated", 16.0)},
-        {"id": "abundance", "name": "Shared Abundance", "dod_pct": dod_scenarios.get("abundance", 28.0)},
-        {"id": "muddling", "name": "Muddling Through", "dod_pct": dod_scenarios.get("muddling", 27.0)},
-        {"id": "other", "name": "Other / Non-AI Catastrophe", "dod_pct": dod_scenarios.get("other", 5.0)},
+        {"id": "concentrated", "name": "Concentrated Power", "dod_pct": dod_scenarios.get("concentrated", 16.0), "news_dod_pct": news_scen_meds.get("concentrated", 20.0)},
+        {"id": "abundance", "name": "Shared Abundance", "dod_pct": dod_scenarios.get("abundance", 28.0), "news_dod_pct": news_scen_meds.get("abundance", 22.0)},
+        {"id": "muddling", "name": "Muddling Through", "dod_pct": dod_scenarios.get("muddling", 27.0), "news_dod_pct": news_scen_meds.get("muddling", 15.0)},
+        {"id": "other", "name": "Other / Non-AI Catastrophe", "dod_pct": dod_scenarios.get("other", 5.0), "news_dod_pct": news_scen_meds.get("other", 8.0)},
     ]
 
     sources_catalog = [
@@ -1416,6 +1422,7 @@ def main() -> None:
             "frontier_models_12m": pdoomstatus.get("frontier_models_12m"),
             "benchmarks": pdoomstatus.get("context", [])[:6],
             "recent_model_releases": pdoomstatus.get("events", [])[:6],
+            "recent_incidents": pdoomstatus.get("signals", [])[:6],
             "weekly_briefs": pdoomtracker.get("briefs", [])[:5],
         },
         "methodology": {

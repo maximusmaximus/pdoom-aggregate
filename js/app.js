@@ -310,6 +310,88 @@
       }
     );
     window.PdoomCharts.renderDivergenceChart(document.getElementById("divergence-chart"), currentData, state);
+    window.PdoomCharts.renderOutcomesChart(
+      document.getElementById("outcomes-chart"),
+      currentData,
+      historyData,
+      state
+    );
+  }
+
+  function formatFlop(num) {
+    if (!num) return "—";
+    return Number(num).toExponential(1).replace("+", "") + " FLOP";
+  }
+
+  function renderContextSignals() {
+    const ctx = currentData.context_indicators;
+    if (!ctx) return;
+
+    const computeCard = document.getElementById("compute-context-body");
+    if (computeCard) {
+      const run = ctx.largest_training_run || {};
+      const releases = (ctx.recent_model_releases || [])
+        .slice(0, 4)
+        .map(
+          (r) => `
+          <div class="signal-item">
+            <div>
+              <a href="${safeUrl(r.source_url)}" target="_blank" rel="noopener"><strong>${esc(r.title)}</strong> ↗</a>
+              <div class="signal-meta">${esc(r.date)} · ${esc(r.org || r.data_source)}</div>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      computeCard.innerHTML = `
+        <div class="compute-hero">
+          <div class="kicker">Largest Known Training Run (Epoch AI)</div>
+          <div class="compute-flop">${esc(formatFlop(run.training_compute))}</div>
+          <div class="section-sub"><strong>${esc(run.name || "Frontier Run")}</strong> · ${esc(run.organization || "")} (${esc(run.publication_date || "")})</div>
+        </div>
+        <div class="signal-list">${releases}</div>
+      `;
+    }
+
+    const benchCard = document.getElementById("benchmarks-context-body");
+    if (benchCard) {
+      benchCard.innerHTML = `<div class="signal-list">${(ctx.benchmarks || [])
+        .slice(0, 4)
+        .map(
+          (b, idx) => `
+          <div class="signal-item">
+            <div>
+              <strong>${esc(b.topic)}</strong>: <span style="color:var(--accent);font-weight:700;">${esc(b.figure)}</span>
+              <div class="signal-meta"><a href="${safeUrl(b.source_url)}" target="_blank" rel="noopener">${esc(b.source_title || "Report")} ↗</a></div>
+            </div>
+            <button type="button" class="info-btn" data-info-benchmark="${idx}" aria-label="Details for ${esc(b.topic)}">i</button>
+          </div>`
+        )
+        .join("")}</div>`;
+    }
+
+    const incidentsCard = document.getElementById("incidents-context-body");
+    if (incidentsCard) {
+      const incidentItems = (ctx.recent_incidents || []).slice(0, 3).map(
+        (sig) => `
+        <div class="signal-item">
+          <div>
+            <a href="${safeUrl(sig.report_url || sig.cite_url)}" target="_blank" rel="noopener"><strong>${esc(sig.title)}</strong> ↗</a>
+            <div class="signal-meta">${esc(sig.date)} · AIID #${esc(sig.incident_id)} · ${esc((sig.developers || []).join(", "))}</div>
+          </div>
+        </div>`
+      );
+      const briefItems = (ctx.weekly_briefs || []).slice(0, 2).map(
+        (br) => `
+        <div class="signal-item">
+          <div>
+            <a href="${safeUrl(br.url)}" target="_blank" rel="noopener"><strong>${esc(br.title)}</strong> ↗</a>
+            <div class="signal-meta">${esc(br.date)} · p(doom) Tracker Weekly Brief</div>
+          </div>
+        </div>`
+      );
+      incidentsCard.innerHTML = `<div class="signal-list">${[...incidentItems, ...briefItems].join("")}</div>`;
+    }
   }
 
   function renderTimelinesAndBreakdowns() {
@@ -456,7 +538,32 @@
       .join("");
   }
 
-  function updateReactiveViews() {
+  function syncNavigationAndControls() {
+    const preset = window.PdoomModel.detectPreset(state, currentData);
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.classList.toggle("active", preset != null && btn.dataset.preset === preset);
+    });
+    document.querySelectorAll("[data-range]").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.range) === state.rangeDays);
+    });
+    document.querySelectorAll("[data-outcomes-mode]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.outcomesMode === state.outcomesMode);
+    });
+    const sourceLinesChk = document.getElementById("show-source-lines");
+    if (sourceLinesChk) sourceLinesChk.checked = !!state.showSourceLines;
+
+    const q = window.PdoomModel.encodeStateQuery(state, currentData);
+    document.querySelectorAll('a[href^="index.html"], a[href^="graphs.html"]').forEach((link) => {
+      const base = link.getAttribute("href").split("?")[0].split("#")[0];
+      link.setAttribute("href", q ? `${base}?${q}` : base);
+    });
+  }
+
+  function updateReactiveViews(shouldPersist = true) {
+    if (shouldPersist) {
+      window.PdoomModel.persistState(state, currentData);
+    }
+    syncNavigationAndControls();
     renderHeroAndYear();
     renderToggles();
     renderTimelinesAndBreakdowns();
@@ -509,9 +616,6 @@
       state.scenarios = { extinction: true, mass_casualties: false, subjugation: false, zookeeper: false };
       state.includeNews = false;
     }
-    document.querySelectorAll("[data-preset]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.preset === presetName);
-    });
     updateReactiveViews();
   }
 
@@ -555,8 +659,36 @@
       const rangeBtn = e.target.closest("[data-range]");
       if (rangeBtn) {
         state.rangeDays = Number(rangeBtn.dataset.range);
-        document.querySelectorAll("[data-range]").forEach((b) => b.classList.toggle("active", b === rangeBtn));
+        window.PdoomModel.persistState(state, currentData);
+        syncNavigationAndControls();
         renderCharts();
+        return;
+      }
+
+      const outModeBtn = e.target.closest("[data-outcomes-mode]");
+      if (outModeBtn) {
+        state.outcomesMode = outModeBtn.dataset.outcomesMode === "trend" ? "trend" : "models";
+        window.PdoomModel.persistState(state, currentData);
+        syncNavigationAndControls();
+        renderCharts();
+        return;
+      }
+
+      const infoBench = e.target.closest("[data-info-benchmark]");
+      if (infoBench) {
+        const b = (currentData.context_indicators?.benchmarks || [])[Number(infoBench.dataset.infoBenchmark)];
+        if (b) {
+          openItemModal(
+            b.topic,
+            [
+              `Reported Figure: ${b.figure}`,
+              `Source: ${b.source_title || "Benchmark Report"}`,
+            ],
+            `${b.quote ? `"${b.quote}" — ` : ""}${b.note || ""}`,
+            b.source_url,
+            "https://pdoomstatus.com/"
+          );
+        }
         return;
       }
 
@@ -644,7 +776,9 @@
       }
 
       if (e.target.closest("#reset-toggles-btn")) {
-        applyPreset("default");
+        state = window.PdoomModel.createDefaultState(currentData);
+        window.PdoomModel.clearPersistedState();
+        updateReactiveViews(false);
         return;
       }
 
@@ -693,6 +827,8 @@
     if (sourceLinesChk) {
       sourceLinesChk.addEventListener("change", (e) => {
         state.showSourceLines = !!e.target.checked;
+        window.PdoomModel.persistState(state, currentData);
+        syncNavigationAndControls();
         renderCharts();
       });
     }
@@ -717,10 +853,11 @@
       currentData = await curRes.json();
       historyData = await histRes.json();
       quotesData = await quotesRes.json();
-      state = window.PdoomModel.createDefaultState(currentData);
+      state = window.PdoomModel.restoreState(currentData);
 
       bindEvents();
-      updateReactiveViews();
+      updateReactiveViews(false);
+      renderContextSignals();
       renderQuotes();
       renderSources();
     } catch (err) {
