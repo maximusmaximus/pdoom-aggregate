@@ -1275,14 +1275,14 @@
       },
       "dialofdoom": {
         "median": 21.0,
-        "extinction": 6.0,
-        "mass_casualties": 6.0,
-        "subjugation": 4.0,
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
         "zookeeper": 6.0,
         "concentrated": 16.0,
-        "abundance": 28.0,
+        "abundance": 25.0,
         "muddling": 27.0,
-        "other": 5.0
+        "other": 7.0
       },
       "news_delta_pts": 11.0,
       "manifold": {
