@@ -3,50 +3,254 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>P(doom) Aggregate</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <style>
-    body { font-family: system-ui, sans-serif; background: #0a0a0a; color: #eee; text-align: center; margin: 0; padding: 20px; }
-    .big { font-size: 8rem; font-weight: bold; margin: 40px 0; color: #ff4444; }
-    .sub { font-size: 1.5rem; opacity: 0.8; }
-    .metrics { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 60px; }
-    .metric { background: #1a1a1a; padding: 15px; border-radius: 10px; width: 280px; text-align: left; }
-    .rating { color: #4caf50; font-weight: bold; }
-    button { background: #333; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 10px; }
-    nav a { color: #aaa; margin: 0 15px; text-decoration: none; }
-    nav a.active { color: #fff; }
-  </style>
+  <title>P(doom) Aggregate — Live AI Existential Risk &amp; Timeline Tracker</title>
+  <meta name="description" content="Aggregated P(doom) index across human experts, 7 frontier AI models, prediction markets, and calibrated forecasters — with scenario toggles, horizon milestones, quotes, and live charts.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="js/model.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-  <nav>
-    <a href="index.html" class="active">Dashboard</a>
-    <a href="graphs.html">Graphs</a>
-  </nav>
-  <h1>P(doom) Aggregate</h1>
-  <div class="sub">Estimated chance humans are wiped out by AI</div>
-  <div class="big" id="central">--%</div>
-  <div class="sub" id="asof">Loading...</div>
-  <button onclick="copyValidation()">Copy validation link & sources</button>
-  <div class="metrics" id="metrics"></div>
-  <script>
-    async function load() {
-      const res = await fetch('data/current.json');
-      const data = await res.json();
-      document.getElementById('central').textContent = data.central_pct + '%';
-      document.getElementById('asof').textContent = 'As of ' + data.updated + ' · Weighted from sources below';
-      const metrics = document.getElementById('metrics');
-      data.metrics.forEach(m => {
-        const div = document.createElement('div');
-        div.className = 'metric';
-        div.innerHTML = `<strong>${m.name}</strong><br>${m.value}<br><span class="rating">${m.rating}</span><br><a href="${m.source}" target="_blank">Source</a>`;
-        metrics.appendChild(div);
-      });
-    }
-    function copyValidation() {
-      const text = `P(doom) Aggregate validation: ${window.location.href}\nCentral estimate and sources as of latest data. See methodology in repo.`;
-      navigator.clipboard.writeText(text).then(() => alert('Copied!'));
-    }
-    load();
-  </script>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>P(doom) Aggregate</span>
+        <span class="status-pill" id="top-status">Loading live sources…</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="graphs.html">Graphs &amp; Divergences</a>
+        <a href="#scenarios-section">Scenarios</a>
+        <a href="#quotes-section">Latest Quotes</a>
+        <a href="#sources-section">Sources</a>
+        <button type="button" class="info-btn info-btn-pill" id="nav-info-btn" aria-label="Open methodology and assessment details">
+          <span class="i-glyph" aria-hidden="true">i</span> Details
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero: Headline P(doom) + Target Year & Near-Term Expectations -->
+    <section class="hero-grid" aria-label="Headline assessment">
+      <article class="card hero-card">
+        <div>
+          <div class="card-kicker-row">
+            <span class="kicker">Aggregated P(doom) Index</span>
+            <span class="mode-badge" id="mode-badge">Balanced Aggregate</span>
+          </div>
+          <div class="big-number-row" style="margin-top:10px;">
+            <span class="big-pct" id="central-pct">--%</span>
+            <span class="big-odds" id="central-plain">—</span>
+            <button type="button" class="info-btn info-btn-lg" id="open-main-info" title="View full formula, weights, and caveats" aria-label="Open full methodology and calculation details">i</button>
+          </div>
+          <p class="hero-sub" id="asof-line">Loading weighted data from live trackers…</p>
+        </div>
+
+        <div class="pillar-strip" id="pillar-strip"></div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="copy-validation-btn">Copy validation &amp; links</button>
+          <button type="button" class="btn" id="reset-toggles-btn">Reset toggles</button>
+          <a class="btn" href="graphs.html">Full-page graphs →</a>
+        </div>
+      </article>
+
+      <article class="card hero-card" id="year-outlook-card">
+        <div class="year-hero-top">
+          <div>
+            <div class="kicker">Horizon Year &amp; What Happens Then</div>
+            <div class="year-display" style="margin-top:6px;">
+              <span class="year-number" id="year-number">2030</span>
+              <span class="countdown-pill" id="year-countdown">In ~4 years</span>
+              <button type="button" class="info-btn" id="open-year-info" title="Full milestone details for this year" aria-label="View details for selected target year">i</button>
+            </div>
+          </div>
+          <div class="year-risk-box">
+            <span class="yr-label">P(doom) by Year</span>
+            <span class="yr-val" id="year-risk-val">--%</span>
+          </div>
+        </div>
+
+        <p class="year-headline" id="year-headline">Loading horizon milestones…</p>
+        <ul class="year-events" id="year-events"></ul>
+
+        <div class="year-tabs" id="year-tabs" role="tablist" aria-label="Select target year"></div>
+        <div class="year-sources" id="year-sources"></div>
+      </article>
+    </section>
+
+    <!-- Interactive Scenario & Source Toggles -->
+    <section class="section" id="scenarios-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Scenario &amp; Cohort Toggles</h2>
+          <button type="button" class="info-btn" data-open-main-info aria-label="How toggles update the score and charts">i</button>
+        </div>
+        <p class="section-sub">Toggle failure scenarios, latest news shock, or specific cohorts on/off — the aggregate score, year curve, and historical graph update live.</p>
+      </div>
+
+      <div class="card controls-card">
+        <div class="preset-row">
+          <span class="kicker" style="margin-right:4px;">Quick Presets:</span>
+          <button type="button" class="preset-btn active" data-preset="default">Balanced Default</button>
+          <button type="button" class="preset-btn" data-preset="extinction">Strict Extinction Only</button>
+          <button type="button" class="preset-btn" data-preset="news">With Latest News Shock (+11 pts)</button>
+          <button type="button" class="preset-btn" data-preset="safety">AI Safety Researchers Only</button>
+          <button type="button" class="preset-btn" data-preset="markets">Markets &amp; Pro Forecasters Only</button>
+        </div>
+
+        <div class="toggle-columns">
+          <div>
+            <h3 class="toggle-group-title">Failure Scenarios &amp; News Sensitivity</h3>
+            <div class="toggle-list" id="scenario-toggles"></div>
+          </div>
+          <div>
+            <h3 class="toggle-group-title">Included Trackers &amp; Cohorts</h3>
+            <div class="toggle-list" id="lens-toggles"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live-Reactive Graphs -->
+    <section class="section" id="charts-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Live Reactive Graphs</h2>
+          <span class="status-pill">Auto-updates on toggle &amp; daily sync</span>
+        </div>
+        <p class="section-sub">Track daily movement across synced repos and inspect how risk accumulates across future years.</p>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card chart-card">
+          <div class="chart-toolbar">
+            <div>
+              <strong>Historical P(doom) Trajectory</strong>
+              <div class="section-sub">Recalculates every past day under your active scenario toggles</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <label class="check-inline">
+                <input type="checkbox" id="show-source-lines" checked>
+                Source lines
+              </label>
+              <div class="range-pills">
+                <button type="button" class="range-pill" data-range="14">14D</button>
+                <button type="button" class="range-pill" data-range="30">30D</button>
+                <button type="button" class="range-pill active" data-range="0">All</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="history-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-toolbar">
+            <div>
+              <strong>Risk Trajectory by Target Year (2027–2100)</strong>
+              <div class="section-sub">Click any year point on the graph to inspect what happens then</div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="horizon-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expected Milestones ("What Happens in a Few Years") -->
+    <section class="section" id="milestones-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Expected AI &amp; Robotics Milestones (In a Few Years)</h2>
+        </div>
+        <p class="section-sub">Weekly median &amp; 10–90% range polled across 7 leading AI models from <a href="https://dialofdoom.com/timelines/" target="_blank" rel="noopener">Dial of Doom Timelines</a>.</p>
+      </div>
+      <div class="milestone-grid" id="milestones-grid"></div>
+    </section>
+
+    <!-- Model & Extinction Pathway Breakdowns -->
+    <section class="section">
+      <div class="two-col">
+        <div class="card">
+          <div class="section-header" style="margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;">7 Frontier AI Models (By 2050)</h3>
+              <p class="section-sub">Individual model Doomsday probability from <a href="https://dialofdoom.com/" target="_blank" rel="noopener">Dial of Doom</a></p>
+            </div>
+          </div>
+          <div id="dial-models-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header" style="margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;">Extinction Pathways (Manifold 2100)</h3>
+              <p class="section-sub">Live crowd breakdown from <a href="https://manifold.markets/logan/will-ai-cause-human-extinction-befo" target="_blank" rel="noopener">Manifold Market</a></p>
+            </div>
+          </div>
+          <div id="manifold-pathways-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Quotes & Verified Signals -->
+    <section class="section" id="quotes-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Latest Quotes &amp; Signals</h2>
+        </div>
+        <p class="section-sub" id="quotes-count">Loading sourced quotes…</p>
+      </div>
+
+      <div class="quotes-controls">
+        <input type="search" class="search-input" id="quote-search" placeholder="Search person, model, org, or quote…" aria-label="Search quotes">
+        <button type="button" class="preset-btn active" data-quote-filter="highlights">Latest Mix</button>
+        <button type="button" class="preset-btn" data-quote-filter="all">All (Newest)</button>
+        <button type="button" class="preset-btn" data-quote-filter="human">Human Experts</button>
+        <button type="button" class="preset-btn" data-quote-filter="safety">Safety Researchers</button>
+        <button type="button" class="preset-btn" data-quote-filter="leaders">Industry &amp; Policy</button>
+        <button type="button" class="preset-btn" data-quote-filter="ai_model">AI Models</button>
+        <button type="button" class="preset-btn" data-quote-filter="signal">Incidents &amp; News</button>
+      </div>
+
+      <div class="quotes-grid" id="quotes-grid"></div>
+      <div style="margin-top:14px;text-align:center;">
+        <button type="button" class="btn" id="quotes-more-btn" hidden>Show more quotes</button>
+      </div>
+    </section>
+
+    <!-- Complete Sources Directory -->
+    <section class="section" id="sources-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2 class="section-title">All Sources &amp; Live Feeds</h2>
+        </div>
+        <p class="section-sub">Pulled daily via GitHub Actions from open JSON, CSV, RSS, and prediction market APIs.</p>
+      </div>
+      <div class="sources-grid" id="sources-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <span>P(doom) Aggregate · Open aggregation of public estimates, AI model polls, and prediction markets. Not a crystal ball.</span>
+      <span><a href="https://github.com/maximusmaximus/pdoom-aggregate" target="_blank" rel="noopener">GitHub Repo</a> · <a href="data/current.json" target="_blank">current.json</a> · <a href="data/history.json" target="_blank">history.json</a> · <a href="data/quotes.json" target="_blank">quotes.json</a></span>
+    </footer>
+  </main>
+
+  <!-- Accessible "i" Info Modal -->
+  <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="modal-title">Assessment Details</h2>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close details dialog">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
 </body>
 </html>

@@ -1,1 +1,1172 @@
-[{"date": "2026-12-15", "central_pct": 23}]
+{
+  "schema_version": 2,
+  "updated": "2026-12-19",
+  "days": [
+    {
+      "date": "2026-11-01",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-02",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-03",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-04",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-05",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-06",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-07",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-08",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-09",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-10",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-11",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-12",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-13",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-14",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-15",
+      "central_pct": 13.5,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 7.5,
+        "index": 15.8
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-16",
+      "central_pct": 13.7,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 16.3
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-17",
+      "central_pct": 13.7,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 16.3
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-18",
+      "central_pct": 13.7,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 16.3
+      },
+      "dialofdoom": null,
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-19",
+      "central_pct": 16.2,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 16.3
+      },
+      "dialofdoom": {
+        "median": 22.0,
+        "extinction": 5.0,
+        "mass_casualties": 6.0,
+        "subjugation": 4.0,
+        "zookeeper": 7.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-20",
+      "central_pct": 15.6,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 16.3
+      },
+      "dialofdoom": {
+        "median": 20.0,
+        "extinction": 5.0,
+        "mass_casualties": 6.0,
+        "subjugation": 4.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-21",
+      "central_pct": 15.9,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 16.3
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 5.0,
+        "mass_casualties": 6.0,
+        "subjugation": 4.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-22",
+      "central_pct": 15.9,
+      "pdoomtracker": {
+        "safety": 80.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 16.3
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-23",
+      "central_pct": 16.5,
+      "pdoomtracker": {
+        "safety": 80.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 16.3
+      },
+      "dialofdoom": {
+        "median": 23.0,
+        "extinction": 5.0,
+        "mass_casualties": 7.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-24",
+      "central_pct": 15.9,
+      "pdoomtracker": {
+        "safety": 80.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 16.3
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-25",
+      "central_pct": 15.9,
+      "pdoomtracker": {
+        "safety": 80.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 16.3
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-26",
+      "central_pct": 15.9,
+      "pdoomtracker": {
+        "safety": 80.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 16.3
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 4.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-27",
+      "central_pct": 16.2,
+      "pdoomtracker": {
+        "safety": 80.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 16.3
+      },
+      "dialofdoom": {
+        "median": 22.0,
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 7.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-28",
+      "central_pct": 15.9,
+      "pdoomtracker": {
+        "safety": 80.0,
+        "policy": null,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 16.3
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-29",
+      "central_pct": 18.1,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 5.0,
+        "mass_casualties": 6.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-11-30",
+      "central_pct": 18.1,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-01",
+      "central_pct": 17.8,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 20.0,
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 4.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-02",
+      "central_pct": 18.4,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 22.0,
+        "extinction": 6.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-03",
+      "central_pct": 18.1,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 10.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-04",
+      "central_pct": 17.8,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 20.0,
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 10.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-05",
+      "central_pct": 18.1,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 5.0,
+        "mass_casualties": 6.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 10.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-06",
+      "central_pct": 18.1,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 6.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 10.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-07",
+      "central_pct": 18.4,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 22.0,
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 12.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-08",
+      "central_pct": 18.4,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 22.0,
+        "extinction": 5.0,
+        "mass_casualties": 6.0,
+        "subjugation": 4.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 12.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-09",
+      "central_pct": 17.8,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 20.0,
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 12.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-10",
+      "central_pct": 18.1,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 5.0,
+        "mass_casualties": 6.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 12.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-11",
+      "central_pct": 18.4,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 22.0,
+        "extinction": 6.0,
+        "mass_casualties": 6.0,
+        "subjugation": 4.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 12.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.7
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-12",
+      "central_pct": 18.4,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 22.0,
+        "extinction": 5.0,
+        "mass_casualties": 6.0,
+        "subjugation": 4.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 12.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.4
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-13",
+      "central_pct": 18.4,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 22.0,
+        "extinction": 6.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 10.5,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.4
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-14",
+      "central_pct": 18.1,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 5.0,
+        "mass_casualties": 6.0,
+        "subjugation": 4.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.4
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-15",
+      "central_pct": 17.8,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 20.0,
+        "extinction": 6.0,
+        "mass_casualties": 6.0,
+        "subjugation": 4.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.4
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-16",
+      "central_pct": 18.1,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 5.0,
+        "mass_casualties": 6.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.4
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-17",
+      "central_pct": 17.8,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 20.0,
+        "extinction": 5.0,
+        "mass_casualties": 6.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.4
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-18",
+      "central_pct": 18.1,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 6.0,
+        "mass_casualties": 6.0,
+        "subjugation": 4.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.4
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-19",
+      "central_pct": 18.1,
+      "pdoomtracker": {
+        "safety": 75.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 21.0,
+        "extinction": 6.0,
+        "mass_casualties": 6.0,
+        "subjugation": 4.0,
+        "zookeeper": 6.0
+      },
+      "news_delta_pts": 11.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 6.4
+      },
+      "metaculus_pros": 7.5
+    }
+  ]
+}

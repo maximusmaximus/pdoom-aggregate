@@ -3,37 +3,126 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>P(doom) Graphs</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <style>
-    body { font-family: system-ui, sans-serif; background: #0a0a0a; color: #eee; margin: 0; padding: 20px; }
-    nav a { color: #aaa; margin: 0 15px; text-decoration: none; }
-    nav a.active { color: #fff; }
-    canvas { max-width: 900px; margin: 40px auto; display: block; }
-  </style>
+  <title>P(doom) Graphs &amp; Historical Trends</title>
+  <meta name="description" content="Interactive historical P(doom) trajectory, target-year risk curve, and cohort divergence charts with live scenario toggles.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="js/model.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-  <nav>
-    <a href="index.html">Dashboard</a>
-    <a href="graphs.html" class="active">Graphs</a>
-  </nav>
-  <h1>Historical P(doom)</h1>
-  <canvas id="chart"></canvas>
-  <script>
-    async function load() {
-      const res = await fetch('data/history.json');
-      const data = await res.json();
-      const ctx = document.getElementById('chart').getContext('2d');
-      new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: data.map(d => d.date),
-          datasets: [{ label: 'Aggregate %', data: data.map(d => d.central_pct), borderColor: '#ff4444', tension: 0.1 }]
-        },
-        options: { scales: { y: { min: 0, max: 100 } }, plugins: { legend: { labels: { color: '#eee' } } } }
-      });
-    }
-    load();
-  </script>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>P(doom) Aggregate</span>
+        <span class="status-pill" id="top-status">Loading…</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="graphs.html" class="active">Graphs &amp; Divergences</a>
+        <button type="button" class="info-btn info-btn-pill" id="nav-info-btn" aria-label="Open methodology and calculation details">
+          <span class="i-glyph" aria-hidden="true">i</span> Details
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title" style="font-size:1.75rem;">Historical &amp; Horizon Analytics</h1>
+          <p class="section-sub" id="asof-line">Loading multi-source daily history…</p>
+        </div>
+        <div class="big-number-row">
+          <span class="big-pct" style="font-size:2.6rem;" id="central-pct">--%</span>
+          <span class="big-odds" id="central-plain">—</span>
+          <button type="button" class="info-btn info-btn-lg" id="open-main-info" aria-label="Open calculation details">i</button>
+        </div>
+      </div>
+
+      <div class="card controls-card" style="margin-bottom:20px;">
+        <div class="preset-row">
+          <span class="kicker" style="margin-right:4px;">Scenarios &amp; Presets:</span>
+          <button type="button" class="preset-btn active" data-preset="default">Balanced Default</button>
+          <button type="button" class="preset-btn" data-preset="extinction">Strict Extinction Only</button>
+          <button type="button" class="preset-btn" data-preset="news">With Latest News Shock (+11 pts)</button>
+          <button type="button" class="preset-btn" data-preset="safety">AI Safety Only</button>
+          <button type="button" class="preset-btn" data-preset="markets">Markets &amp; Pros Only</button>
+        </div>
+        <div class="toggle-columns">
+          <div>
+            <h3 class="toggle-group-title">Failure Scenarios &amp; News Context</h3>
+            <div class="toggle-list" id="scenario-toggles"></div>
+          </div>
+          <div>
+            <h3 class="toggle-group-title">Sources &amp; Cohorts</h3>
+            <div class="toggle-list" id="lens-toggles"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card chart-card" style="margin-bottom:20px;">
+        <div class="chart-toolbar">
+          <div>
+            <strong>Daily P(doom) History Across Synced Sources</strong>
+            <div class="section-sub">Recomputed dynamically for every historical day as you toggle scenarios or cohorts</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <label class="check-inline">
+              <input type="checkbox" id="show-source-lines" checked>
+              Show individual sources
+            </label>
+            <div class="range-pills">
+              <button type="button" class="range-pill" data-range="14">14D</button>
+              <button type="button" class="range-pill" data-range="30">30D</button>
+              <button type="button" class="range-pill active" data-range="0">All</button>
+            </div>
+          </div>
+        </div>
+        <div class="chart-wrap chart-wrap-tall">
+          <canvas id="history-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card chart-card">
+          <div class="chart-toolbar">
+            <div>
+              <strong>Horizon Risk Curve (2027–2100)</strong>
+              <div class="section-sub">Shifts dynamically with scenario toggles</div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="horizon-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-toolbar">
+            <div>
+              <strong>Cohort &amp; Source Divergence</strong>
+              <div class="section-sub">Current active readings across all 8 cohorts</div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="divergence-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="modal-title">Assessment Details</h2>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close details dialog">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
 </body>
 </html>
