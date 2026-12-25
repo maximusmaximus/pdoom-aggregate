@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "days": [
     {
       "date": "2026-11-01",
@@ -1432,6 +1432,36 @@
         "concentrated": 18.0,
         "abundance": 25.0,
         "muddling": 26.0,
+        "other": 6.0
+      },
+      "news_delta_pts": 9.0,
+      "manifold": {
+        "by_2100": 14.0,
+        "by_2040": 7.9,
+        "by_2030": 7.0
+      },
+      "metaculus_pros": 7.5
+    },
+    {
+      "date": "2026-12-25",
+      "central_pct": 18.7,
+      "pdoomtracker": {
+        "safety": 70.0,
+        "policy": 50.0,
+        "industry": 22.5,
+        "researchers": 9.0,
+        "public": 10.0,
+        "index": 22.5
+      },
+      "dialofdoom": {
+        "median": 23.0,
+        "extinction": 6.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 6.0,
+        "concentrated": 18.0,
+        "abundance": 25.0,
+        "muddling": 27.0,
         "other": 6.0
       },
       "news_delta_pts": 9.0,
