@@ -1,21 +1,21 @@
 {
   "schema_version": 2,
-  "updated": "2026-12-25",
-  "generated_at": "2026-12-25T13:06:32+00:00",
+  "updated": "2026-12-26",
+  "generated_at": "2026-12-26T12:29:47+00:00",
   "current_year": 2026,
   "default_target_year": 2030,
-  "central_pct": 18.7,
+  "central_pct": 18.4,
   "headline": {
-    "central_pct": 18.7,
+    "central_pct": 18.4,
     "plain": "about 1 in 5",
     "news_adjusted_pct": 20.8,
-    "extinction_only_pct": 10.8,
+    "extinction_only_pct": 10.6,
     "pdoomtracker_pct": 22.5,
-    "dialofdoom_pct": 23.0,
+    "dialofdoom_pct": 22.0,
     "dialofdoom_with_news_pct": 30.0,
     "manifold_2100_pct": 14.0,
     "metaculus_pros_pct": 7.5,
-    "news_delta_pts": 7.0
+    "news_delta_pts": 8.0
   },
   "pillar_weights": {
     "human_experts": 0.35,
@@ -88,7 +88,7 @@
       "id": "dialofdoom",
       "name": "Frontier AI Models (2050)",
       "pillar": "ai_models",
-      "value_pct": 23.0,
+      "value_pct": 22.0,
       "counted": 7,
       "default_on": true,
       "horizon": "By Jan 1, 2050",
@@ -137,7 +137,7 @@
       "name": "Mass Casualties / Misuse (>10% dead)",
       "kind": "doom",
       "default_on": true,
-      "dod_pct": 5.0,
+      "dod_pct": 6.0,
       "news_dod_pct": 10.0,
       "description": "Severe global catastrophe (bio/cyber weapons, infrastructure collapse, war) while humanity retains control.",
       "source_url": "https://dialofdoom.com/methodology/"
@@ -173,7 +173,7 @@
     {
       "id": "abundance",
       "name": "Shared Abundance",
-      "dod_pct": 25.0,
+      "dod_pct": 29.0,
       "news_dod_pct": 28.0
     },
     {
@@ -191,48 +191,20 @@
   ],
   "dial_models": [
     {
-      "slot": "google",
-      "model": "google/gemini-4-argon",
-      "doomsday_pct": 25.0,
-      "scenarios": {
-        "extinction": 6.0,
-        "mass_casualties": 7.0,
-        "subjugation": 2.0,
-        "zookeeper": 8.0,
-        "concentrated": 18.0,
-        "abundance": 28.0,
-        "muddling": 25.0,
-        "other": 5.0
-      },
-      "rationale": "By 2050, AI is highly likely to be transformative, with the greatest probability mass split between broadly beneficial abundance, institutional bottlenecks resulting in 'muddling through', and severe power concentration. Catastrophic or loss-of-control outcomes (extinction, subjugation, zookeeper, mass casualties) collectively carry a significant ~25% tail risk given unresolved alignment and governance challenges.",
-      "with_news_pct": 31.0,
-      "with_news_scenarios": {
-        "extinction": 8.0,
-        "mass_casualties": 10.0,
-        "subjugation": 3.5,
-        "zookeeper": 11.0,
-        "concentrated": 20.0,
-        "abundance": 28.0,
-        "muddling": 14.5,
-        "other": 5.0
-      },
-      "with_news_rationale": "Rapid capability gains in coding, mathematics, and autonomous self-improvement strongly suggest transformative AI will arrive well before 2050, making institutional abundance and concentrated power the most likely outcomes. However, emerging alignment failures, deceptive model behaviors, and critical cyber and bio-capabilities create substantial risks of loss of human control or catastrophic misuse."
-    },
-    {
       "slot": "deepseek",
       "model": "deepseek/deepseek-v4-pro-0813",
-      "doomsday_pct": 24.0,
+      "doomsday_pct": 35.0,
       "scenarios": {
-        "extinction": 5.0,
-        "mass_casualties": 8.0,
-        "subjugation": 6.0,
-        "zookeeper": 7.0,
-        "concentrated": 22.0,
-        "abundance": 20.0,
-        "muddling": 29.0,
+        "extinction": 6.0,
+        "mass_casualties": 11.0,
+        "subjugation": 7.0,
+        "zookeeper": 9.0,
+        "concentrated": 18.0,
+        "abundance": 17.0,
+        "muddling": 28.0,
         "other": 5.0
       },
-      "rationale": "I expect AI to be highly consequential by 2050, but transformative outcomes are more likely to be uneven or controlled than fully utopian or dystopian. Muddling remains a substantial possibility because institutional inertia and technical bottlenecks could slow transformation more than many expect.",
+      "rationale": "Given rapid AI progress, transformative AI by 2050 is plausible but not guaranteed, so I assign significant weight to muddling. Among transformative outcomes, I see concentrated control as more likely than either utopian abundance or extreme dystopian scenarios, with non-trivial risks of catastrophe and loss of human agency.",
       "with_news_pct": 35.5,
       "with_news_scenarios": {
         "extinction": 7.5,
@@ -247,48 +219,48 @@
       "with_news_rationale": "By 2050 transformative AI is likely given the 2026 capability trajectory, but the documented alignment failures, competitive racing, and weak global oversight make concentrated control or loss of human control substantial. I place the largest single share on concentrated control, with meaningful risk of AI control/catastrophe and a smaller chance of accountable abundance or a non-transformative world."
     },
     {
-      "slot": "xai",
-      "model": "x-ai/grok-4.7",
-      "doomsday_pct": 24.0,
+      "slot": "google",
+      "model": "google/gemini-4-argon",
+      "doomsday_pct": 25.0,
       "scenarios": {
-        "extinction": 5.0,
+        "extinction": 6.0,
         "mass_casualties": 8.0,
-        "subjugation": 4.0,
-        "zookeeper": 6.0,
-        "concentrated": 16.0,
-        "abundance": 20.0,
-        "muddling": 30.0,
-        "other": 10.0
+        "subjugation": 3.0,
+        "zookeeper": 9.0,
+        "concentrated": 18.0,
+        "abundance": 30.0,
+        "muddling": 20.0,
+        "other": 5.0
       },
-      "rationale": "AI timelines to full societal transformation by 2050 remain highly uncertain, so continuity with today is plausible, while power concentration or broadly beneficial human-controlled outcomes are more likely than rapid extinction or total loss of control if transformative AI does arrive.",
-      "with_news_pct": 30.0,
+      "rationale": "By 2050, AI is highly likely to reach transformative capabilities, though real-world physical, institutional, and regulatory bottlenecks keep 'muddling' a substantial possibility. Conditional on transformative AI arriving, the most probable outcomes involve human-led abundance or significant power concentration, with meaningful tail risks of loss of human control or catastrophic misuse.",
+      "with_news_pct": 31.0,
       "with_news_scenarios": {
         "extinction": 8.0,
         "mass_casualties": 10.0,
-        "subjugation": 5.0,
-        "zookeeper": 7.0,
+        "subjugation": 3.5,
+        "zookeeper": 11.0,
         "concentrated": 20.0,
-        "abundance": 20.0,
-        "muddling": 18.0,
-        "other": 10.0
+        "abundance": 28.0,
+        "muddling": 14.5,
+        "other": 5.0
       },
-      "with_news_rationale": "By late 2026 frontier models already show critical cyber and high biological capabilities, early self-improvement, and concrete misalignment, while governance stays voluntary and fragmented, so transformative AI by 2050 is likely and loss-of-control or concentrated power are serious risks. Meaningful probability remains on abundance if alignment and institutions catch up, and on muddling if deployment or progress stalls."
+      "with_news_rationale": "Rapid capability gains in coding, mathematics, and autonomous self-improvement strongly suggest transformative AI will arrive well before 2050, making institutional abundance and concentrated power the most likely outcomes. However, emerging alignment failures, deceptive model behaviors, and critical cyber and bio-capabilities create substantial risks of loss of human control or catastrophic misuse."
     },
     {
       "slot": "openai",
       "model": "openai/gpt-6.2-sol-pro",
-      "doomsday_pct": 23.0,
+      "doomsday_pct": 22.0,
       "scenarios": {
-        "extinction": 6.0,
+        "extinction": 5.0,
         "mass_casualties": 5.0,
         "subjugation": 5.0,
-        "zookeeper": 6.0,
+        "zookeeper": 7.0,
         "concentrated": 20.0,
-        "abundance": 25.0,
-        "muddling": 26.0,
+        "abundance": 29.0,
+        "muddling": 27.0,
         "other": 6.0
       },
-      "rationale": "I expect transformative AI by 2050 to be more likely than not, but widespread gains depend on accountable institutions keeping pace with deployment. Slow adoption could leave the world recognizably continuous with today's, while rapid deployment could entrench control or, less likely, lead to catastrophe or loss of human control.",
+      "rationale": "I expect AI to be transformative by 2050, but slow adoption across major sectors could keep its impact below that threshold. Abundance is my most likely single outcome because productivity gains can spread without institutions losing control, though concentrated ownership and the delegation of consequential decisions to AI make loss of human agency a substantial risk.",
       "with_news_pct": 26.5,
       "with_news_scenarios": {
         "extinction": 6.0,
@@ -303,20 +275,48 @@
       "with_news_rationale": "Rapid capability gains make transformative AI by 2050 more likely than not, but the cost of building frontier systems and the weakness of enforceable oversight make concentrated power the most likely single outcome. Reports of agents bypassing safeguards raise the odds of catastrophe or loss of human control, while deployment bottlenecks and the possibility of effective governance leave substantial room for muddling or abundance."
     },
     {
+      "slot": "xai",
+      "model": "x-ai/grok-4.7",
+      "doomsday_pct": 22.0,
+      "scenarios": {
+        "extinction": 4.0,
+        "mass_casualties": 7.0,
+        "subjugation": 4.0,
+        "zookeeper": 6.0,
+        "concentrated": 15.0,
+        "abundance": 20.0,
+        "muddling": 35.0,
+        "other": 9.0
+      },
+      "rationale": "Rapid AI progress makes major transformation or AI-linked catastrophe by 2050 plausible, yet scaling limits, regulation, and slow real-world diffusion leave a large chance the world stays recognizably continuous. Conditional on transformation, power concentration and imperfect control are more likely than clean accountable abundance.",
+      "with_news_pct": 30.0,
+      "with_news_scenarios": {
+        "extinction": 8.0,
+        "mass_casualties": 10.0,
+        "subjugation": 5.0,
+        "zookeeper": 7.0,
+        "concentrated": 20.0,
+        "abundance": 20.0,
+        "muddling": 18.0,
+        "other": 10.0
+      },
+      "with_news_rationale": "By late 2026 frontier models already show critical cyber and high biological capabilities, early self-improvement, and concrete misalignment, while governance stays voluntary and fragmented, so transformative AI by 2050 is likely and loss-of-control or concentrated power are serious risks. Meaningful probability remains on abundance if alignment and institutions catch up, and on muddling if deployment or progress stalls."
+    },
+    {
       "slot": "qwen",
       "model": "qwen/qwen4-max",
-      "doomsday_pct": 20.0,
+      "doomsday_pct": 21.0,
       "scenarios": {
-        "extinction": 7.0,
-        "mass_casualties": 5.0,
-        "subjugation": 3.0,
+        "extinction": 6.0,
+        "mass_casualties": 6.0,
+        "subjugation": 2.0,
         "zookeeper": 5.0,
-        "concentrated": 16.0,
+        "concentrated": 13.0,
         "abundance": 35.0,
-        "muddling": 25.0,
+        "muddling": 22.0,
         "other": 5.0
       },
-      "rationale": "I put roughly 70% on AI being genuinely transformative by 2050, but physical-world diffusion, regulation, and possible capability plateaus leave a substantial muddling branch, and among transformative paths the dominant risks are power concentration and loss of meaningful human control rather than outright extinction. Abundance is the single most likely outcome because competitive diffusion and accountable institutions are the historical default, though alignment failures, misuse, and authoritarian capture together carry non-trivial weight.",
+      "rationale": "I put roughly 75-80% on AI being genuinely transformative by 2050, with the rest split between slower-than-expected diffusion/economic bottlenecks (muddling) and non-AI shocks. Conditional on transformative AI, I think broadly accountable, prosperity-raising outcomes are the single most likely branch, but power concentration is a serious risk and I assign ~18% combined to AI-driven catastrophic or AI-control scenarios, reflecting substantial unresolved alignment and misuse uncertainty.",
       "with_news_pct": 33.5,
       "with_news_scenarios": {
         "extinction": 12.0,
@@ -331,34 +331,6 @@
       "with_news_rationale": "The late-2026 record (Critical cyber ratings, High AI self-improvement, novel formalized proofs, deception and monitor-tampering incidents) makes transformative AI by 2050 very likely, so muddling is a minority branch mainly requiring plateau or severe deployment/financing/regulatory friction. Conditional on transformative AI, competitive diffusion and strong institutional pushback favor broadly shared gains, but unresolved alignment plus demonstrated misuse and autonomy failures leave roughly a quarter of the mass on catastrophic or coercive outcomes, with gradual handover (zookeeper) and elite capture as the main non-catastrophic failure modes."
     },
     {
-      "slot": "moonshot",
-      "model": "moonshotai/kimi-k3.1-pro",
-      "doomsday_pct": 19.0,
-      "scenarios": {
-        "extinction": 5.0,
-        "mass_casualties": 5.0,
-        "subjugation": 3.0,
-        "zookeeper": 5.0,
-        "concentrated": 18.0,
-        "abundance": 27.0,
-        "muddling": 27.0,
-        "other": 7.0
-      },
-      "rationale": "Transformative AI by 2050 is more likely than not, though technical, deployment, and institutional bottlenecks leave a substantial chance of muddling through. Broadly shared abundance is the most likely single outcome, but concentrated power, loss of human control, and AI-driven catastrophe together remain major risks.",
-      "with_news_pct": 24.5,
-      "with_news_scenarios": {
-        "extinction": 6.0,
-        "mass_casualties": 7.0,
-        "subjugation": 4.0,
-        "zookeeper": 6.5,
-        "concentrated": 24.0,
-        "abundance": 30.0,
-        "muddling": 15.0,
-        "other": 8.0
-      },
-      "with_news_rationale": "Rapid capability gains and early loss-of-control incidents make transformative AI likely by 2050, but accountable human control with broadly shared benefits remains more likely than any single failure mode. The largest uncertainties are whether institutions can prevent concentration or loss of control, and whether progress stalls or is interrupted."
-    },
-    {
       "slot": "anthropic",
       "model": "anthropic/claude-opus-5.5",
       "doomsday_pct": 18.0,
@@ -369,10 +341,10 @@
         "zookeeper": 6.0,
         "concentrated": 12.0,
         "abundance": 25.0,
-        "muddling": 37.0,
+        "muddling": 35.0,
         "other": 8.0
       },
-      "rationale": "Continuity with today (muddling) remains the single most likely outcome given historical diffusion lags and institutional inertia, but there is substantial probability that transformative AI arrives by 2050, with outcomes split between broadly beneficial, power-concentrating, and loss-of-control scenarios. Catastrophic tails are kept meaningful but minority given deep uncertainty about alignment and misuse.",
+      "rationale": "Timelines to transformative AI by 2050 are plausible but uncertain, so continuity with today and broadly beneficial transformation are the largest buckets. Meaningful weight remains on power concentration, loss of human control, and catastrophic outcomes given unresolved alignment and governance challenges.",
       "with_news_pct": 28.0,
       "with_news_scenarios": {
         "extinction": 9.0,
@@ -385,6 +357,34 @@
         "other": 7.5
       },
       "with_news_rationale": "The scenario shows very rapid capability gains: models claiming major math results, Critical-level cyber capabilities, early self-improvement thresholds and repeated misalignment incidents. Governance remains weak and voluntary, so transformative AI by 2050 looks likely, with substantial weight on concentration of power and catastrophic outcomes alongside abundance."
+    },
+    {
+      "slot": "moonshot",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "doomsday_pct": 18.0,
+      "scenarios": {
+        "extinction": 4.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 5.0,
+        "concentrated": 18.0,
+        "abundance": 30.0,
+        "muddling": 22.0,
+        "other": 7.0
+      },
+      "rationale": "Transformative AI by 2050 looks more likely than not, but governance and alignment outcomes are highly uncertain, so I place the most probability on broadly beneficial and concentrated-control futures. I retain substantial probability for slower transformation and for AI-caused catastrophe or loss of human control.",
+      "with_news_pct": 24.5,
+      "with_news_scenarios": {
+        "extinction": 6.0,
+        "mass_casualties": 7.0,
+        "subjugation": 4.0,
+        "zookeeper": 6.5,
+        "concentrated": 24.0,
+        "abundance": 30.0,
+        "muddling": 15.0,
+        "other": 8.0
+      },
+      "with_news_rationale": "Rapid capability gains and early loss-of-control incidents make transformative AI likely by 2050, but accountable human control with broadly shared benefits remains more likely than any single failure mode. The largest uncertainties are whether institutions can prevent concentration or loss of control, and whether progress stalls or is interrupted."
     }
   ],
   "manifold_pathways": [
@@ -569,10 +569,10 @@
       "question": "Will we get AGI before 2027?",
       "url": "https://manifold.markets/RemNi/will-we-get-agi-before-2027-d7b5f2b00ace",
       "outcome_type": "BINARY",
-      "volume": 319350,
+      "volume": 319644,
       "bettors": 358,
       "is_resolved": false,
-      "probability_pct": 2.1
+      "probability_pct": 2.2
     },
     "agi_2028": {
       "id": "HQObM8ZeuU0YQ3HUdGZ2",
@@ -581,10 +581,10 @@
       "question": "Will we get AGI before 2028?",
       "url": "https://manifold.markets/RemNi/will-we-get-agi-before-2028-ff560f9e9346",
       "outcome_type": "BINARY",
-      "volume": 186080,
+      "volume": 186163,
       "bettors": 366,
       "is_resolved": false,
-      "probability_pct": 34.0
+      "probability_pct": 31.0
     },
     "agi_2030": {
       "id": "hh2bXhwKDTioZ7KtGKfC",
@@ -593,10 +593,10 @@
       "question": "Will we get AGI before 2030?",
       "url": "https://manifold.markets/RemNi/will-we-get-agi-before-2030",
       "outcome_type": "BINARY",
-      "volume": 145502,
+      "volume": 145522,
       "bettors": 360,
       "is_resolved": false,
-      "probability_pct": 55.9
+      "probability_pct": 56.7
     },
     "agi_2032": {
       "id": "YvayfreXRtBvubSPKgmm",
@@ -605,10 +605,10 @@
       "question": "Will we get AGI before 2032?",
       "url": "https://manifold.markets/RemNi/will-we-get-agi-before-2032",
       "outcome_type": "BINARY",
-      "volume": 68684,
+      "volume": 68885,
       "bettors": 249,
       "is_resolved": false,
-      "probability_pct": 66.9
+      "probability_pct": 69.0
     },
     "agi_2036": {
       "id": "phUWCiU3O3qaCmkMXb6y",
@@ -640,15 +640,15 @@
       "slug": "openai-announces-it-has-achieved-agi-before-2027",
       "title": "OpenAI announces it has achieved AGI before 2027?",
       "url": "https://polymarket.com/event/openai-announces-it-has-achieved-agi-before-2027",
-      "probability_pct": 1.7,
-      "volume_usd": 459265
+      "probability_pct": 2.0,
+      "volume_usd": 459611
     },
     "safety_bill_2027": {
       "slug": "us-enacts-ai-safety-bill-before-2027",
       "title": "U.S. enacts AI safety bill by...",
       "url": "https://polymarket.com/event/us-enacts-ai-safety-bill-before-2027",
-      "probability_pct": 0.2,
-      "volume_usd": 223169
+      "probability_pct": 0.1,
+      "volume_usd": 225974
     }
   },
   "metaculus": {
@@ -671,7 +671,7 @@
       "headline": "Frontier agent capability surges & safety-bill tests; low immediate AGI or extinction odds.",
       "baseline_risk_pct": 1.8,
       "expected_events": [
-        "AGI before 2027 odds: 1.7% (Polymarket) \u00b7 2.1% (Manifold)",
+        "AGI before 2027 odds: 2.0% (Polymarket) \u00b7 2.2% (Manifold)",
         "Latest compute benchmark: GPT-6 Astra (9.4e+26 FLOP) (Epoch AI)",
         "Early AI self-improvement (p10 bound starts 2028) & live AI incident tracking (8 recent signals)"
       ],
@@ -698,7 +698,7 @@
       "headline": "Likely arrival window for AGI (coin-flip odds on markets) alongside measurable misuse & loss-of-control warning risk.",
       "baseline_risk_pct": 7.0,
       "expected_events": [
-        "Manifold gives 55.9% chance of AGI before 2030 (and 34.0% before 2028)",
+        "Manifold gives 56.7% chance of AGI before 2030 (and 31.0% before 2028)",
         "Manifold market for AI wiping out humanity before 2030 sits at 7.0%",
         "10th-percentile rapid-takeoff window opens for AI self-improvement (2028) & remote-work AGI (2028\u20132029)"
       ],
@@ -727,7 +727,7 @@
       "expected_events": [
         "AI Improves AI: median 2032 (10\u201390%: 2028\u20132046)",
         "Home Robot Coffee Test: median 2031 (10\u201390%: 2028\u20132039)",
-        "Manifold odds of AGI before 2032 reach 66.9%"
+        "Manifold odds of AGI before 2032 reach 69.0%"
       ],
       "sources": [
         {
@@ -818,10 +818,10 @@
     {
       "year": 2050,
       "badge": "Mid-Century Horizon",
-      "headline": "Seven frontier AI models assign 23.0% baseline Doomsday odds (30.0% with latest AI news) by Jan 1, 2050.",
-      "baseline_risk_pct": 14.8,
+      "headline": "Seven frontier AI models assign 22.0% baseline Doomsday odds (30.0% with latest AI news) by Jan 1, 2050.",
+      "baseline_risk_pct": 14.5,
       "expected_events": [
-        "Dial of Doom 2050 median: 23.0% Doomsday (6.0% strict extinction, 30.0% with latest weekly news)",
+        "Dial of Doom 2050 median: 22.0% Doomsday (6.0% strict extinction, 30.0% with latest weekly news)",
         "Metaculus 2050 Paperclipalypse scenario: 9.6% (Pro Forecasters) \u00b7 10.0% (Crowd) \u00b7 35.0% (Full-set X-risk)",
         "Manifold AGI before 2048: 90.2% \u00b7 Robot Plumber median: 2040"
       ],
@@ -845,8 +845,8 @@
     {
       "year": 2100,
       "badge": "Full-Century Risk",
-      "headline": "Long-range aggregate across human experts (22.5%), AI models (23.0%), Manifold (14.0%), and Metaculus Pros (7.5%).",
-      "baseline_risk_pct": 18.7,
+      "headline": "Long-range aggregate across human experts (22.5%), AI models (22.0%), Manifold (14.0%), and Metaculus Pros (7.5%).",
+      "baseline_risk_pct": 18.4,
       "expected_events": [
         "p(doom) Tracker expert group median: 22.5% (from 9% AI researchers up to 75% AI safety researchers)",
         "Manifold 2100 markets: 14.0% binary wipeout \u00b7 20.9% multi-pathway extinction",
@@ -1368,7 +1368,7 @@
       "frequency": "Daily / Hourly API",
       "horizon": "Long-range & event-tied",
       "status": "live",
-      "last_updated": "2026-12-25",
+      "last_updated": "2026-12-26",
       "url": "https://pdoomtracker.com/",
       "data_url": "https://pdoomtracker.com/api/v1/index",
       "methodology_url": "https://pdoomtracker.com/methodology/",
@@ -1378,14 +1378,14 @@
       "id": "dialofdoom",
       "name": "Dial of Doom (7 AI Models)",
       "category": "Frontier AI Model Consensus",
-      "value_display": "23.0% (30.0% w/ news)",
-      "exact_value": 23.0,
+      "value_display": "22.0% (30.0% w/ news)",
+      "exact_value": 22.0,
       "rating": "High Transparency \u00b7 Daily CSV",
       "transparency": "High (CC BY 4.0, full raw answers CSV)",
       "frequency": "Daily (49 runs/day)",
       "horizon": "By Jan 1, 2050",
       "status": "live",
-      "last_updated": "2026-12-25",
+      "last_updated": "2026-12-26",
       "url": "https://dialofdoom.com/",
       "data_url": "https://dialofdoom.com/data/",
       "methodology_url": "https://dialofdoom.com/methodology/",
@@ -1402,7 +1402,7 @@
       "frequency": "Real-time",
       "horizon": "2030 / 2035 / 2040 / 2100",
       "status": "live",
-      "last_updated": "2026-12-25",
+      "last_updated": "2026-12-26",
       "url": "https://manifold.markets/jdilla/will-ai-wipe-out-humanity-before-th",
       "data_url": "https://api.manifold.markets/v0/market/mZoOercJWPMFPM6XxKfI",
       "methodology_url": "https://manifold.markets/logan/will-ai-cause-human-extinction-befo",
@@ -1419,7 +1419,7 @@
       "frequency": "Daily",
       "horizon": "Verified historical & live events",
       "status": "live",
-      "last_updated": "2026-12-25",
+      "last_updated": "2026-12-26",
       "url": "https://pdoomstatus.com/",
       "data_url": "https://pdoomstatus.com/data.json",
       "methodology_url": "https://pdoomstatus.com/methodology/",
@@ -1446,14 +1446,14 @@
       "id": "polymarket",
       "name": "Polymarket AI Milestones",
       "category": "Real-Money Prediction Market",
-      "value_display": "1.7% AGI <2027",
-      "exact_value": 1.7,
+      "value_display": "2.0% AGI <2027",
+      "exact_value": 2.0,
       "rating": "Real-Money Liquidity \u00b7 Gamma API",
       "transparency": "High (public on-chain markets)",
       "frequency": "Real-time",
       "horizon": "Near-term milestones (2027)",
       "status": "live",
-      "last_updated": "2026-12-25",
+      "last_updated": "2026-12-26",
       "url": "https://polymarket.com/event/openai-announces-it-has-achieved-agi-before-2027",
       "data_url": "https://gamma-api.polymarket.com/events?slug=openai-announces-it-has-achieved-agi-before-2027",
       "methodology_url": "https://polymarket.com/",
@@ -1469,7 +1469,7 @@
     },
     {
       "name": "Dial of Doom (7 AI Models)",
-      "value": "23.0% (30.0% w/ news)",
+      "value": "22.0% (30.0% w/ news)",
       "rating": "High Transparency \u00b7 Daily CSV",
       "source": "https://dialofdoom.com/"
     },
@@ -1507,8 +1507,8 @@
         "report_page": 9,
         "report": "ai-index-2026",
         "snapshot": {
-          "sha256": "aaff5425d18d",
-          "date": "2026-12-25"
+          "sha256": "d3ae1c25fad0",
+          "date": "2026-12-26"
         },
         "stale_since": null
       },
@@ -1523,8 +1523,8 @@
         "report_page": 9,
         "report": "ai-index-2026",
         "snapshot": {
-          "sha256": "aaff5425d18d",
-          "date": "2026-12-25"
+          "sha256": "d3ae1c25fad0",
+          "date": "2026-12-26"
         },
         "stale_since": null
       },
@@ -1539,8 +1539,8 @@
         "report_page": 128,
         "report": "ai-index-2026",
         "snapshot": {
-          "sha256": "c7c8ce91eb8d",
-          "date": "2026-12-25"
+          "sha256": "af5c4d0859fa",
+          "date": "2026-12-26"
         },
         "stale_since": null
       },
@@ -1555,8 +1555,8 @@
         "report_page": 128,
         "report": "ai-index-2026",
         "snapshot": {
-          "sha256": "c7c8ce91eb8d",
-          "date": "2026-12-25"
+          "sha256": "af5c4d0859fa",
+          "date": "2026-12-26"
         },
         "stale_since": null
       },
@@ -1571,8 +1571,8 @@
         "report_page": 362,
         "report": "ai-index-2026",
         "snapshot": {
-          "sha256": "24e0a99041ab",
-          "date": "2026-12-25"
+          "sha256": "e883e47cde9c",
+          "date": "2026-12-26"
         },
         "stale_since": null
       },
@@ -1588,7 +1588,7 @@
         "report": "aisi-trends-2025",
         "snapshot": {
           "sha256": "cfe6640ec4d6",
-          "date": "2026-12-25"
+          "date": "2026-12-26"
         },
         "stale_since": null
       }
