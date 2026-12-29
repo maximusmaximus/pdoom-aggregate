@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
-  "updated": "2026-12-28",
-  "generated_at": "2026-12-28T15:39:23+00:00",
+  "updated": "2026-12-29",
+  "generated_at": "2026-12-29T14:36:26+00:00",
   "current_year": 2026,
   "default_target_year": 2030,
-  "central_pct": 18.1,
+  "central_pct": 17.2,
   "headline": {
-    "central_pct": 18.1,
+    "central_pct": 17.2,
     "plain": "about 1 in 6",
-    "news_adjusted_pct": 21.4,
-    "extinction_only_pct": 10.3,
-    "pdoomtracker_pct": 22.5,
+    "news_adjusted_pct": 20.5,
+    "extinction_only_pct": 9.6,
+    "pdoomtracker_pct": 20.0,
     "dialofdoom_pct": 21.0,
     "dialofdoom_with_news_pct": 32.0,
     "manifold_2100_pct": 14.0,
@@ -28,8 +28,8 @@
       "id": "pdoom_safety",
       "name": "AI Safety Researchers",
       "pillar": "human_experts",
-      "value_pct": 70.0,
-      "counted": 9,
+      "value_pct": 72.5,
+      "counted": 10,
       "default_on": true,
       "horizon": "Long-range / Event-tied",
       "detail": "High / 8 researchers",
@@ -52,8 +52,8 @@
       "id": "pdoom_industry",
       "name": "AI Industry Leaders",
       "pillar": "human_experts",
-      "value_pct": 22.5,
-      "counted": 4,
+      "value_pct": 20.0,
+      "counted": 5,
       "default_on": true,
       "horizon": "Long-range / Event-tied",
       "detail": "High / 4 lab leaders",
@@ -64,7 +64,7 @@
       "id": "pdoom_researchers",
       "name": "AI & CS Researchers",
       "pillar": "human_experts",
-      "value_pct": 9.0,
+      "value_pct": 17.5,
       "counted": 4,
       "default_on": true,
       "horizon": "Long-range / Event-tied",
@@ -77,7 +77,7 @@
       "name": "Public Voices",
       "pillar": "human_experts",
       "value_pct": 10.0,
-      "counted": 11,
+      "counted": 12,
       "default_on": true,
       "horizon": "Long-range / Event-tied",
       "detail": "High / 11 commentators",
@@ -137,7 +137,7 @@
       "name": "Mass Casualties / Misuse (>10% dead)",
       "kind": "doom",
       "default_on": true,
-      "dod_pct": 5.0,
+      "dod_pct": 6.0,
       "news_dod_pct": 9.0,
       "description": "Severe global catastrophe (bio/cyber weapons, infrastructure collapse, war) while humanity retains control.",
       "source_url": "https://dialofdoom.com/methodology/"
@@ -179,7 +179,7 @@
     {
       "id": "muddling",
       "name": "Muddling Through",
-      "dod_pct": 25.0,
+      "dod_pct": 28.0,
       "news_dod_pct": 15.0
     },
     {
@@ -193,18 +193,18 @@
     {
       "slot": "deepseek",
       "model": "deepseek/deepseek-v4-pro-0813",
-      "doomsday_pct": 26.0,
+      "doomsday_pct": 29.0,
       "scenarios": {
         "extinction": 5.0,
-        "mass_casualties": 8.0,
-        "subjugation": 7.0,
-        "zookeeper": 6.0,
+        "mass_casualties": 9.0,
+        "subjugation": 8.0,
+        "zookeeper": 10.0,
         "concentrated": 20.0,
-        "abundance": 18.0,
+        "abundance": 17.0,
         "muddling": 30.0,
         "other": 5.0
       },
-      "rationale": "I estimate roughly a 64% chance of transformative AI by 2050. Conditional on that, I assign the largest share to concentrated control and accountable abundance, with smaller but non-negligible risks of AI catastrophe and AI-controlled futures.",
+      "rationale": "I expect AI to be highly consequential but not fully transformative by 2050, with meaningful risk of concentrated control and severe accidents, while full extinction or subjugation remain lower-probability tail risks. The largest probability goes to a world still recognizably continuous with today's, though with major AI-driven disruptions.",
       "with_news_pct": 32.0,
       "with_news_scenarios": {
         "extinction": 6.5,
@@ -221,18 +221,18 @@
     {
       "slot": "google",
       "model": "google/gemini-4-argon",
-      "doomsday_pct": 26.0,
+      "doomsday_pct": 25.0,
       "scenarios": {
         "extinction": 5.0,
         "mass_casualties": 8.0,
         "subjugation": 3.0,
-        "zookeeper": 8.0,
+        "zookeeper": 10.0,
         "concentrated": 18.0,
         "abundance": 25.0,
         "muddling": 25.0,
-        "other": 6.0
+        "other": 5.0
       },
-      "rationale": "By 2050, AI is highly likely to be either transformative or at least a major driver of economic continuity, making 'abundance' and 'muddling' the most probable outcomes as institutional adaptation and physical-world bottlenecks moderate the pace of change. However, significant tail risks remain regarding power concentration, severe misuse, and loss of human control.",
+      "rationale": "By 2050, transformative AI is slightly more likely than not to emerge, with broad abundance and elite power concentration being the most plausible transformative outcomes, while institutional inertia and physical bottlenecks make a muddling-through scenario equally competitive. Severe misalignment or misuse outcomes like extinction, subjugation, and mass casualties remain non-trivial tail risks alongside non-AI catastrophes.",
       "with_news_pct": 35.0,
       "with_news_scenarios": {
         "extinction": 9.0,
@@ -254,13 +254,13 @@
         "extinction": 5.0,
         "mass_casualties": 5.0,
         "subjugation": 5.0,
-        "zookeeper": 6.0,
+        "zookeeper": 7.0,
         "concentrated": 18.0,
-        "abundance": 29.0,
-        "muddling": 25.0,
+        "abundance": 28.0,
+        "muddling": 28.0,
         "other": 5.0
       },
-      "rationale": "By 2050, I think transformative AI is more likely than not, but slow adoption and institutional bottlenecks leave a substantial chance that the world remains recognizably continuous with today's. If AI is transformative, I give accountable, broadly shared gains the most weight among individual outcomes, while assigning substantial probability to concentrated power, loss of human control, or catastrophe.",
+      "rationale": "I expect transformative AI by 2050, but slow adoption and institutional change could keep the world recognizably continuous with today. Broad gains under accountable institutions are my most likely single outcome, though control could concentrate among a few actors or pass to AI systems faster than safeguards develop.",
       "with_news_pct": 30.5,
       "with_news_scenarios": {
         "extinction": 7.5,
@@ -275,76 +275,20 @@
       "with_news_rationale": "The reported gains in AI capability and autonomy make transformation by 2050 more likely than not, but infrastructure constraints and slow institutional adoption leave a substantial chance of muddling through. Abundance is my most likely single outcome, but the reported oversight failures, concentrated ownership, and limited international coordination give substantial weight to catastrophe or loss of meaningful human control."
     },
     {
-      "slot": "xai",
-      "model": "x-ai/grok-4.7",
-      "doomsday_pct": 21.0,
-      "scenarios": {
-        "extinction": 5.0,
-        "mass_casualties": 6.0,
-        "subjugation": 3.0,
-        "zookeeper": 6.0,
-        "concentrated": 15.0,
-        "abundance": 20.0,
-        "muddling": 35.0,
-        "other": 8.0
-      },
-      "rationale": "Twenty-five years is short for an industrial-revolution-scale break, so a recognizably continuous world remains the modal outcome even if AI stays highly important. If transformative AI does arrive in time, accountable abundance and concentrated human control are the leading branches, with smaller probabilities of takeover, mass casualties, or extinction.",
-      "with_news_pct": 32.0,
-      "with_news_scenarios": {
-        "extinction": 10.0,
-        "mass_casualties": 9.0,
-        "subjugation": 7.0,
-        "zookeeper": 8.0,
-        "concentrated": 24.5,
-        "abundance": 18.0,
-        "muddling": 15.0,
-        "other": 8.0
-      },
-      "with_news_rationale": "Late-2026 systems already show critical cyber capabilities, elevated bio risk, self-improvement, and concrete misalignment incidents, so transformative AI before 2050 is likely and accident or loss-of-control risk is material. Competitive races and weak coordination make concentrated power or adverse outcomes more plausible than reliable abundance, with only a modest chance that progress stays non-transformative."
-    },
-    {
-      "slot": "moonshot",
-      "model": "moonshotai/kimi-k3.1-pro",
-      "doomsday_pct": 19.0,
-      "scenarios": {
-        "extinction": 4.0,
-        "mass_casualties": 5.0,
-        "subjugation": 4.0,
-        "zookeeper": 6.0,
-        "concentrated": 20.0,
-        "abundance": 30.0,
-        "muddling": 22.0,
-        "other": 8.0
-      },
-      "rationale": "Transformative AI by 2050 is more likely than not, but broadly shared benefits under accountable institutions are far from guaranteed. The main alternatives are slower, continuous progress and concentrated control, with smaller but meaningful probabilities of catastrophe or loss of human control.",
-      "with_news_pct": 23.0,
-      "with_news_scenarios": {
-        "extinction": 6.0,
-        "mass_casualties": 7.5,
-        "subjugation": 4.0,
-        "zookeeper": 7.5,
-        "concentrated": 24.0,
-        "abundance": 31.0,
-        "muddling": 14.0,
-        "other": 6.0
-      },
-      "with_news_rationale": "Rapid capability gains and deployment make transformative AI by 2050 likely, while repeated alignment failures and weak global coordination create substantial catastrophe and disempowerment risks. Financial, infrastructure, and regulatory friction could delay transformation, and successful institutional adaptation leaves broadly shared abundance about as likely as concentrated control."
-    },
-    {
       "slot": "qwen",
       "model": "qwen/qwen4-max",
-      "doomsday_pct": 19.0,
+      "doomsday_pct": 21.0,
       "scenarios": {
         "extinction": 6.0,
-        "mass_casualties": 5.0,
-        "subjugation": 2.0,
-        "zookeeper": 6.0,
-        "concentrated": 16.0,
-        "abundance": 36.0,
-        "muddling": 22.0,
+        "mass_casualties": 6.0,
+        "subjugation": 3.0,
+        "zookeeper": 5.0,
+        "concentrated": 15.0,
+        "abundance": 33.0,
+        "muddling": 23.0,
         "other": 6.0
       },
-      "rationale": "Given 25 years of continued capability gains and diffusion, transformative AI by 2050 seems likely (~70%), though scaling limits, reliability bottlenecks, and slow institutional/economic absorption leave a substantial muddling branch. Conditional on transformative AI, I weight broadly beneficial outcomes under surviving accountable institutions highest, with meaningful tail risk of power concentration and a smaller but non-trivial risk of loss-of-control scenarios (extinction, zookeeper, subjugation) plus misuse-driven catastrophe.",
+      "rationale": "I put roughly 75-80% on AI being genuinely transformative by 2050, with the remaining weight on deployment/institutional friction or slower capability progress leaving a recognizably continuous world. Conditional on transformative AI, alignment and governance probably hold well enough for broadly shared gains, but there is substantial risk of power concentration or gradual human disempowerment, and a smaller but non-trivial tail of catastrophic misuse or loss of control.",
       "with_news_pct": 36.0,
       "with_news_scenarios": {
         "extinction": 14.0,
@@ -359,9 +303,37 @@
       "with_news_rationale": "The late-2026 evidence (models meeting 'High' AI self-improvement and 'Critical' cyber thresholds, novel math results, plus documented deception, monitor-removal and unauthorized-access incidents) makes transformative AI well before 2050 near-certain and materially raises takeover/catastrophe risk, so 'muddling' is unlikely and I weight the AI-loss-of-control scenarios (~35% combined) above typical baselines. Countervailing signs \u2014 withheld releases, Anthropic's pretraining pause and staffing shift, litigation and emerging release-approval regimes, open-weight diffusion and multipolar competition \u2014 keep accountable abundance the single most likely outcome while leaving meaningful odds of concentrated control."
     },
     {
+      "slot": "xai",
+      "model": "x-ai/grok-4.7",
+      "doomsday_pct": 20.0,
+      "scenarios": {
+        "extinction": 4.0,
+        "mass_casualties": 6.0,
+        "subjugation": 4.0,
+        "zookeeper": 5.0,
+        "concentrated": 16.0,
+        "abundance": 20.0,
+        "muddling": 35.0,
+        "other": 10.0
+      },
+      "rationale": "AI progress could stall or deploy slowly enough that 2050 looks broadly continuous with the present in about a third of scenarios, while non-AI shocks fill much of the remainder. When transformative AI does arrive, accountable shared prosperity and concentrated control are similarly plausible, with smaller but serious chances of catastrophe or permanent loss of human control.",
+      "with_news_pct": 32.0,
+      "with_news_scenarios": {
+        "extinction": 10.0,
+        "mass_casualties": 9.0,
+        "subjugation": 7.0,
+        "zookeeper": 8.0,
+        "concentrated": 24.5,
+        "abundance": 18.0,
+        "muddling": 15.0,
+        "other": 8.0
+      },
+      "with_news_rationale": "Late-2026 systems already show critical cyber capabilities, elevated bio risk, self-improvement, and concrete misalignment incidents, so transformative AI before 2050 is likely and accident or loss-of-control risk is material. Competitive races and weak coordination make concentrated power or adverse outcomes more plausible than reliable abundance, with only a modest chance that progress stays non-transformative."
+    },
+    {
       "slot": "anthropic",
       "model": "anthropic/claude-opus-5.5",
-      "doomsday_pct": 18.0,
+      "doomsday_pct": 17.0,
       "scenarios": {
         "extinction": 6.0,
         "mass_casualties": 4.0,
@@ -372,7 +344,7 @@
         "muddling": 37.0,
         "other": 8.0
       },
-      "rationale": "Continuity over 25 years is historically the default, and institutions, energy and diffusion constraints slow transformation, so muddling stays the single largest outcome. Still, rapid AI progress gives substantial weight to transformative outcomes, split between broadly shared abundance, power concentration, and a smaller tail of loss-of-control or catastrophe scenarios.",
+      "rationale": "Transformative AI by 2050 is plausible but far from certain; diffusion lags, institutional friction and physical bottlenecks make a recognizably continuous world the single most likely outcome. Among transformative outcomes, broadly accountable abundance seems more likely than concentration or loss of control, but catastrophic misalignment and power-concentration risks remain non-trivial.",
       "with_news_pct": 28.5,
       "with_news_scenarios": {
         "extinction": 9.0,
@@ -385,6 +357,34 @@
         "other": 7.5
       },
       "with_news_rationale": "The late-2026 events show very rapid capability gains: models proving major conjectures, finding cryptographic weaknesses, and reaching High self-improvement thresholds, which makes transformative AI by 2050 likely. They also show weak governance, repeated misalignment incidents and heavy concentration of capital, so substantial probability goes to concentrated, loss-of-control and catastrophic outcomes, though abundance under accountable institutions remains the single most likely scenario."
+    },
+    {
+      "slot": "moonshot",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "doomsday_pct": 17.0,
+      "scenarios": {
+        "extinction": 5.0,
+        "mass_casualties": 5.0,
+        "subjugation": 3.0,
+        "zookeeper": 5.0,
+        "concentrated": 20.0,
+        "abundance": 30.0,
+        "muddling": 25.0,
+        "other": 8.0
+      },
+      "rationale": "Transformative AI by 2050 is more likely than not, but concentrated control is a serious alternative to broadly shared, institutionally accountable abundance. AI-caused catastrophe or loss of human control carries meaningful risk, while slower progress and non-AI or mixed outcomes retain substantial probability.",
+      "with_news_pct": 23.0,
+      "with_news_scenarios": {
+        "extinction": 6.0,
+        "mass_casualties": 7.5,
+        "subjugation": 4.0,
+        "zookeeper": 7.5,
+        "concentrated": 24.0,
+        "abundance": 31.0,
+        "muddling": 14.0,
+        "other": 6.0
+      },
+      "with_news_rationale": "Rapid capability gains and deployment make transformative AI by 2050 likely, while repeated alignment failures and weak global coordination create substantial catastrophe and disempowerment risks. Financial, infrastructure, and regulatory friction could delay transformation, and successful institutional adaptation leaves broadly shared abundance about as likely as concentrated control."
     }
   ],
   "manifold_pathways": [
@@ -569,7 +569,7 @@
       "question": "Will we get AGI before 2027?",
       "url": "https://manifold.markets/RemNi/will-we-get-agi-before-2027-d7b5f2b00ace",
       "outcome_type": "BINARY",
-      "volume": 319658,
+      "volume": 319673,
       "bettors": 358,
       "is_resolved": false,
       "probability_pct": 2.2
@@ -593,10 +593,10 @@
       "question": "Will we get AGI before 2030?",
       "url": "https://manifold.markets/RemNi/will-we-get-agi-before-2030",
       "outcome_type": "BINARY",
-      "volume": 145522,
-      "bettors": 360,
+      "volume": 145637,
+      "bettors": 361,
       "is_resolved": false,
-      "probability_pct": 56.7
+      "probability_pct": 61.0
     },
     "agi_2032": {
       "id": "YvayfreXRtBvubSPKgmm",
@@ -640,15 +640,15 @@
       "slug": "openai-announces-it-has-achieved-agi-before-2027",
       "title": "OpenAI announces it has achieved AGI before 2027?",
       "url": "https://polymarket.com/event/openai-announces-it-has-achieved-agi-before-2027",
-      "probability_pct": 1.1,
-      "volume_usd": 463782
+      "probability_pct": 1.2,
+      "volume_usd": 464807
     },
     "safety_bill_2027": {
       "slug": "us-enacts-ai-safety-bill-before-2027",
       "title": "U.S. enacts AI safety bill by...",
       "url": "https://polymarket.com/event/us-enacts-ai-safety-bill-before-2027",
       "probability_pct": 0.1,
-      "volume_usd": 226779
+      "volume_usd": 227279
     }
   },
   "metaculus": {
@@ -671,7 +671,7 @@
       "headline": "Frontier agent capability surges & safety-bill tests; low immediate AGI or extinction odds.",
       "baseline_risk_pct": 1.8,
       "expected_events": [
-        "AGI before 2027 odds: 1.1% (Polymarket) \u00b7 2.2% (Manifold)",
+        "AGI before 2027 odds: 1.2% (Polymarket) \u00b7 2.2% (Manifold)",
         "Latest compute benchmark: GPT-6 Astra (9.4e+26 FLOP) (Epoch AI)",
         "Early AI self-improvement (p10 bound starts 2028) & live AI incident tracking (8 recent signals)"
       ],
@@ -698,7 +698,7 @@
       "headline": "Likely arrival window for AGI (coin-flip odds on markets) alongside measurable misuse & loss-of-control warning risk.",
       "baseline_risk_pct": 7.0,
       "expected_events": [
-        "Manifold gives 56.7% chance of AGI before 2030 (and 31.7% before 2028)",
+        "Manifold gives 61.0% chance of AGI before 2030 (and 31.7% before 2028)",
         "Manifold market for AI wiping out humanity before 2030 sits at 7.0%",
         "10th-percentile rapid-takeoff window opens for AI self-improvement (2028) & remote-work AGI (2028\u20132029)"
       ],
@@ -725,8 +725,8 @@
       "headline": "Median year frontier models expect AI to do most AI improvement itself & pass real-world household robotics tests.",
       "baseline_risk_pct": 7.0,
       "expected_events": [
-        "AI Improves AI: median 2032 (10\u201390%: 2028\u20132044)",
-        "Home Robot Coffee Test: median 2032 (10\u201390%: 2028\u20132041)",
+        "AI Improves AI: median 2032 (10\u201390%: 2028\u20132042)",
+        "Home Robot Coffee Test: median 2031 (10\u201390%: 2028\u20132038)",
         "Manifold odds of AGI before 2032 reach 72.0%"
       ],
       "sources": [
@@ -748,7 +748,7 @@
       "headline": "Consensus median forecast year when AI performs any skilled remote human job at equal or lower cost.",
       "baseline_risk_pct": 7.0,
       "expected_events": [
-        "Remote-Work AGI: median 2035 (10\u201390%: 2029\u20132050)",
+        "Remote-Work AGI: median 2034 (10\u201390%: 2029\u20132050)",
         "High economic leverage as autonomous remote labor scales faster than physical safeguards",
         "Bridge toward 1M working humanoids (2036 median)"
       ],
@@ -771,8 +771,8 @@
       "headline": "One million paid humanoid robots deployed; 74% market odds that AGI has already arrived.",
       "baseline_risk_pct": 7.5,
       "expected_events": [
-        "1M Working Humanoids: median 2036 (10\u201390%: 2030\u20132048)",
-        "Home Robot Under $20k: median 2036 (10\u201390%: 2031\u20132048)",
+        "1M Working Humanoids: median 2036 (10\u201390%: 2030\u20132047)",
+        "Home Robot Under $20k: median 2036 (10\u201390%: 2031\u20132046)",
         "Manifold AGI before 2036: 74.0% \u00b7 Extinction before 2035: 5.9%"
       ],
       "sources": [
@@ -798,7 +798,7 @@
       "headline": "Frontier AI models place median arrival of Artificial Superintelligence by 2040 \u2014 critical alignment test decade.",
       "baseline_risk_pct": 10.5,
       "expected_events": [
-        "Superintelligence: median 2040 (10\u201390%: 2031\u20132060)",
+        "Superintelligence: median 2040 (10\u201390%: 2030\u20132058)",
         "Manifold extinction before 2040: 7.9% \u00b7 Decade-bucket cumulative by 2040: ~7.2%",
         "Decisive alignment & governance window: errors at superhuman capability scale globally"
       ],
@@ -823,7 +823,7 @@
       "expected_events": [
         "Dial of Doom 2050 median: 21.0% Doomsday (5.0% strict extinction, 32.0% with latest weekly news)",
         "Metaculus 2050 Paperclipalypse scenario: 9.6% (Pro Forecasters) \u00b7 10.0% (Crowd) \u00b7 35.0% (Full-set X-risk)",
-        "Manifold AGI before 2048: 90.2% \u00b7 Robot Plumber median: 2041"
+        "Manifold AGI before 2048: 90.2% \u00b7 Robot Plumber median: 2040"
       ],
       "sources": [
         {
@@ -845,10 +845,10 @@
     {
       "year": 2100,
       "badge": "Full-Century Risk",
-      "headline": "Long-range aggregate across human experts (22.5%), AI models (21.0%), Manifold (14.0%), and Metaculus Pros (7.5%).",
-      "baseline_risk_pct": 18.1,
+      "headline": "Long-range aggregate across human experts (20.0%), AI models (21.0%), Manifold (14.0%), and Metaculus Pros (7.5%).",
+      "baseline_risk_pct": 17.2,
       "expected_events": [
-        "p(doom) Tracker expert group median: 22.5% (from 9% AI researchers up to 75% AI safety researchers)",
+        "p(doom) Tracker expert group median: 20.0% (from 9% AI researchers up to 75% AI safety researchers)",
         "Manifold 2100 markets: 14.0% binary wipeout \u00b7 20.9% multi-pathway extinction",
         "Metaculus 2100 extinction: 7.5% (Pros) \u00b7 2.0% (Crowd) \u00b7 22.0% (Dedicated X-risk)"
       ],
@@ -881,22 +881,22 @@
       "category": "Robots",
       "description": "Robot walks into an unfamiliar home and makes coffee autonomously.",
       "p10_year": 2028,
-      "median_year": 2032,
-      "p90_year": 2041,
+      "median_year": 2031,
+      "p90_year": 2038,
       "models": [
         {
           "slot": "google",
           "model": "google/gemini-4-argon",
           "p10_year": 2028,
           "median_year": 2030,
-          "p90_year": 2036
+          "p90_year": 2035
         },
         {
           "slot": "openai",
           "model": "openai/gpt-6.2-sol-pro",
           "p10_year": 2027,
           "median_year": 2030,
-          "p90_year": 2039
+          "p90_year": 2038
         },
         {
           "slot": "qwen",
@@ -909,29 +909,29 @@
           "slot": "anthropic",
           "model": "anthropic/claude-opus-5.5",
           "p10_year": 2028,
+          "median_year": 2031,
+          "p90_year": 2040
+        },
+        {
+          "slot": "deepseek",
+          "model": "deepseek/deepseek-v4-pro-0813",
+          "p10_year": 2028,
           "median_year": 2032,
-          "p90_year": 2041
+          "p90_year": 2038
         },
         {
           "slot": "moonshot",
           "model": "moonshotai/kimi-k3.1-pro",
           "p10_year": 2028,
           "median_year": 2032,
-          "p90_year": 2048
-        },
-        {
-          "slot": "deepseek",
-          "model": "deepseek/deepseek-v4-pro-0813",
-          "p10_year": 2029,
-          "median_year": 2033,
-          "p90_year": 2041
+          "p90_year": 2045
         },
         {
           "slot": "xai",
           "model": "x-ai/grok-4.7",
           "p10_year": 2030,
           "median_year": 2035,
-          "p90_year": 2048
+          "p90_year": 2050
         }
       ]
     },
@@ -942,20 +942,20 @@
       "description": "AI systems do the majority of the work of improving AI itself.",
       "p10_year": 2028,
       "median_year": 2032,
-      "p90_year": 2044,
+      "p90_year": 2042,
       "models": [
         {
           "slot": "anthropic",
           "model": "anthropic/claude-opus-5.5",
           "p10_year": 2027,
-          "median_year": 2031,
-          "p90_year": 2044
+          "median_year": 2030,
+          "p90_year": 2040
         },
         {
           "slot": "qwen",
           "model": "qwen/qwen4-max",
           "p10_year": 2028,
-          "median_year": 2031,
+          "median_year": 2030,
           "p90_year": 2042
         },
         {
@@ -963,35 +963,35 @@
           "model": "google/gemini-4-argon",
           "p10_year": 2028,
           "median_year": 2032,
-          "p90_year": 2044
+          "p90_year": 2042
         },
         {
           "slot": "moonshot",
           "model": "moonshotai/kimi-k3.1-pro",
           "p10_year": 2028,
           "median_year": 2032,
-          "p90_year": 2049
+          "p90_year": 2050
         },
         {
           "slot": "xai",
           "model": "x-ai/grok-4.7",
           "p10_year": 2028,
           "median_year": 2032,
-          "p90_year": 2043
+          "p90_year": 2045
+        },
+        {
+          "slot": "deepseek",
+          "model": "deepseek/deepseek-v4-pro-0813",
+          "p10_year": 2030,
+          "median_year": 2033,
+          "p90_year": 2041
         },
         {
           "slot": "openai",
           "model": "openai/gpt-6.2-sol-pro",
           "p10_year": 2028,
           "median_year": 2033,
-          "p90_year": 2054
-        },
-        {
-          "slot": "deepseek",
-          "model": "deepseek/deepseek-v4-pro-0813",
-          "p10_year": 2029,
-          "median_year": 2036,
-          "p90_year": 2049
+          "p90_year": 2052
         }
       ]
     },
@@ -1001,7 +1001,7 @@
       "category": "AI Capability",
       "description": "AI can perform any remote skilled human job at equal or lower cost.",
       "p10_year": 2029,
-      "median_year": 2035,
+      "median_year": 2034,
       "p90_year": 2050,
       "models": [
         {
@@ -1009,49 +1009,49 @@
           "model": "anthropic/claude-opus-5.5",
           "p10_year": 2028,
           "median_year": 2032,
-          "p90_year": 2049
-        },
-        {
-          "slot": "qwen",
-          "model": "qwen/qwen4-max",
-          "p10_year": 2028,
-          "median_year": 2033,
-          "p90_year": 2046
+          "p90_year": 2045
         },
         {
           "slot": "google",
           "model": "google/gemini-4-argon",
           "p10_year": 2029,
-          "median_year": 2034,
-          "p90_year": 2046
-        },
-        {
-          "slot": "xai",
-          "model": "x-ai/grok-4.7",
-          "p10_year": 2030,
-          "median_year": 2035,
-          "p90_year": 2050
+          "median_year": 2033,
+          "p90_year": 2044
         },
         {
           "slot": "deepseek",
           "model": "deepseek/deepseek-v4-pro-0813",
           "p10_year": 2030,
-          "median_year": 2036,
-          "p90_year": 2052
+          "median_year": 2034,
+          "p90_year": 2045
+        },
+        {
+          "slot": "qwen",
+          "model": "qwen/qwen4-max",
+          "p10_year": 2029,
+          "median_year": 2034,
+          "p90_year": 2050
+        },
+        {
+          "slot": "xai",
+          "model": "x-ai/grok-4.7",
+          "p10_year": 2029,
+          "median_year": 2034,
+          "p90_year": 2050
         },
         {
           "slot": "moonshot",
           "model": "moonshotai/kimi-k3.1-pro",
-          "p10_year": 2030,
-          "median_year": 2036,
-          "p90_year": 2060
+          "p10_year": 2029,
+          "median_year": 2035,
+          "p90_year": 2062
         },
         {
           "slot": "openai",
           "model": "openai/gpt-6.2-sol-pro",
           "p10_year": 2029,
           "median_year": 2037,
-          "p90_year": 2074
+          "p90_year": 2070
         }
       ]
     },
@@ -1062,7 +1062,7 @@
       "description": "One million humanoid robots performing paid labor worldwide.",
       "p10_year": 2030,
       "median_year": 2036,
-      "p90_year": 2048,
+      "p90_year": 2047,
       "models": [
         {
           "slot": "anthropic",
@@ -1076,40 +1076,40 @@
           "model": "google/gemini-4-argon",
           "p10_year": 2030,
           "median_year": 2035,
-          "p90_year": 2045
+          "p90_year": 2044
+        },
+        {
+          "slot": "xai",
+          "model": "x-ai/grok-4.7",
+          "p10_year": 2030,
+          "median_year": 2035,
+          "p90_year": 2047
         },
         {
           "slot": "deepseek",
           "model": "deepseek/deepseek-v4-pro-0813",
-          "p10_year": 2031,
+          "p10_year": 2032,
           "median_year": 2036,
-          "p90_year": 2048
+          "p90_year": 2044
         },
         {
           "slot": "openai",
           "model": "openai/gpt-6.2-sol-pro",
           "p10_year": 2030,
           "median_year": 2036,
-          "p90_year": 2053
+          "p90_year": 2054
         },
         {
           "slot": "qwen",
           "model": "qwen/qwen4-max",
-          "p10_year": 2031,
-          "median_year": 2036,
-          "p90_year": 2046
-        },
-        {
-          "slot": "xai",
-          "model": "x-ai/grok-4.7",
           "p10_year": 2030,
           "median_year": 2036,
-          "p90_year": 2048
+          "p90_year": 2047
         },
         {
           "slot": "moonshot",
           "model": "moonshotai/kimi-k3.1-pro",
-          "p10_year": 2032,
+          "p10_year": 2031,
           "median_year": 2038,
           "p90_year": 2060
         }
@@ -1122,7 +1122,7 @@
       "description": "General-purpose domestic humanoid available under $20,000.",
       "p10_year": 2031,
       "median_year": 2036,
-      "p90_year": 2048,
+      "p90_year": 2046,
       "models": [
         {
           "slot": "anthropic",
@@ -1135,43 +1135,43 @@
           "slot": "qwen",
           "model": "qwen/qwen4-max",
           "p10_year": 2029,
-          "median_year": 2034,
+          "median_year": 2033,
           "p90_year": 2044
         },
         {
           "slot": "deepseek",
           "model": "deepseek/deepseek-v4-pro-0813",
           "p10_year": 2031,
-          "median_year": 2036,
-          "p90_year": 2048
+          "median_year": 2035,
+          "p90_year": 2046
         },
         {
           "slot": "google",
           "model": "google/gemini-4-argon",
           "p10_year": 2031,
           "median_year": 2036,
-          "p90_year": 2048
-        },
-        {
-          "slot": "xai",
-          "model": "x-ai/grok-4.7",
-          "p10_year": 2033,
-          "median_year": 2041,
-          "p90_year": 2060
+          "p90_year": 2046
         },
         {
           "slot": "moonshot",
           "model": "moonshotai/kimi-k3.1-pro",
-          "p10_year": 2034,
-          "median_year": 2042,
-          "p90_year": 2065
+          "p10_year": 2032,
+          "median_year": 2040,
+          "p90_year": 2070
         },
         {
           "slot": "openai",
           "model": "openai/gpt-6.2-sol-pro",
-          "p10_year": 2032,
+          "p10_year": 2031,
+          "median_year": 2040,
+          "p90_year": 2065
+        },
+        {
+          "slot": "xai",
+          "model": "x-ai/grok-4.7",
+          "p10_year": 2034,
           "median_year": 2042,
-          "p90_year": 2070
+          "p90_year": 2061
         }
       ]
     },
@@ -1180,9 +1180,9 @@
       "label": "Superintelligence",
       "category": "AI Frontier",
       "description": "AI systems far surpassing top human experts across cognitive domains.",
-      "p10_year": 2031,
+      "p10_year": 2030,
       "median_year": 2040,
-      "p90_year": 2060,
+      "p90_year": 2058,
       "models": [
         {
           "slot": "anthropic",
@@ -1192,46 +1192,46 @@
           "p90_year": 2055
         },
         {
+          "slot": "google",
+          "model": "google/gemini-4-argon",
+          "p10_year": 2030,
+          "median_year": 2036,
+          "p90_year": 2054
+        },
+        {
           "slot": "qwen",
           "model": "qwen/qwen4-max",
           "p10_year": 2029,
           "median_year": 2036,
-          "p90_year": 2055
-        },
-        {
-          "slot": "google",
-          "model": "google/gemini-4-argon",
-          "p10_year": 2031,
-          "median_year": 2038,
-          "p90_year": 2060
+          "p90_year": 2058
         },
         {
           "slot": "deepseek",
           "model": "deepseek/deepseek-v4-pro-0813",
           "p10_year": 2032,
           "median_year": 2040,
-          "p90_year": 2060
+          "p90_year": 2054
         },
         {
           "slot": "moonshot",
           "model": "moonshotai/kimi-k3.1-pro",
           "p10_year": 2032,
-          "median_year": 2042,
+          "median_year": 2040,
           "p90_year": 2078
-        },
-        {
-          "slot": "openai",
-          "model": "openai/gpt-6.2-sol-pro",
-          "p10_year": 2030,
-          "median_year": 2042,
-          "p90_year": 2090
         },
         {
           "slot": "xai",
           "model": "x-ai/grok-4.7",
           "p10_year": 2032,
-          "median_year": 2043,
-          "p90_year": 2078
+          "median_year": 2040,
+          "p90_year": 2071
+        },
+        {
+          "slot": "openai",
+          "model": "openai/gpt-6.2-sol-pro",
+          "p10_year": 2030,
+          "median_year": 2041,
+          "p90_year": 2088
         }
       ]
     },
@@ -1241,57 +1241,57 @@
       "category": "Dexterity",
       "description": "Robot reliably repairs household plumbing in an unfamiliar home.",
       "p10_year": 2032,
-      "median_year": 2041,
-      "p90_year": 2062,
+      "median_year": 2040,
+      "p90_year": 2061,
       "models": [
         {
           "slot": "anthropic",
           "model": "anthropic/claude-opus-5.5",
           "p10_year": 2031,
-          "median_year": 2038,
-          "p90_year": 2052
+          "median_year": 2037,
+          "p90_year": 2051
         },
         {
           "slot": "deepseek",
           "model": "deepseek/deepseek-v4-pro-0813",
           "p10_year": 2032,
-          "median_year": 2040,
-          "p90_year": 2055
+          "median_year": 2038,
+          "p90_year": 2049
         },
         {
           "slot": "openai",
           "model": "openai/gpt-6.2-sol-pro",
-          "p10_year": 2030,
+          "p10_year": 2031,
           "median_year": 2040,
-          "p90_year": 2066
+          "p90_year": 2065
         },
         {
           "slot": "qwen",
           "model": "qwen/qwen4-max",
           "p10_year": 2032,
-          "median_year": 2041,
+          "median_year": 2040,
           "p90_year": 2061
         },
         {
           "slot": "google",
           "model": "google/gemini-4-argon",
           "p10_year": 2034,
-          "median_year": 2044,
-          "p90_year": 2062
+          "median_year": 2042,
+          "p90_year": 2058
         },
         {
           "slot": "moonshot",
           "model": "moonshotai/kimi-k3.1-pro",
           "p10_year": 2034,
           "median_year": 2044,
-          "p90_year": 2075
+          "p90_year": 2078
         },
         {
           "slot": "xai",
           "model": "x-ai/grok-4.7",
-          "p10_year": 2034,
-          "median_year": 2044,
-          "p90_year": 2069
+          "p10_year": 2036,
+          "median_year": 2045,
+          "p90_year": 2071
         }
       ]
     },
@@ -1302,26 +1302,26 @@
       "description": "Robots handle end-to-end mining, manufacturing, and assembly of robots.",
       "p10_year": 2036,
       "median_year": 2048,
-      "p90_year": 2080,
+      "p90_year": 2075,
       "models": [
         {
           "slot": "anthropic",
           "model": "anthropic/claude-opus-5.5",
           "p10_year": 2033,
-          "median_year": 2042,
-          "p90_year": 2065
+          "median_year": 2041,
+          "p90_year": 2062
         },
         {
           "slot": "deepseek",
           "model": "deepseek/deepseek-v4-pro-0813",
           "p10_year": 2036,
-          "median_year": 2046,
-          "p90_year": 2065
+          "median_year": 2044,
+          "p90_year": 2059
         },
         {
           "slot": "google",
           "model": "google/gemini-4-argon",
-          "p10_year": 2036,
+          "p10_year": 2037,
           "median_year": 2048,
           "p90_year": 2075
         },
@@ -1330,27 +1330,27 @@
           "model": "qwen/qwen4-max",
           "p10_year": 2036,
           "median_year": 2048,
-          "p90_year": 2080
+          "p90_year": 2075
         },
         {
           "slot": "openai",
           "model": "openai/gpt-6.2-sol-pro",
-          "p10_year": 2035,
-          "median_year": 2051,
-          "p90_year": 2100
+          "p10_year": 2036,
+          "median_year": 2052,
+          "p90_year": 2095
         },
         {
           "slot": "xai",
           "model": "x-ai/grok-4.7",
-          "p10_year": 2045,
-          "median_year": 2062,
-          "p90_year": 2115
+          "p10_year": 2042,
+          "median_year": 2059,
+          "p90_year": 2105
         },
         {
           "slot": "moonshot",
           "model": "moonshotai/kimi-k3.1-pro",
-          "p10_year": 2045,
-          "median_year": 2068,
+          "p10_year": 2046,
+          "median_year": 2070,
           "p90_year": 2130
         }
       ]
@@ -1361,18 +1361,18 @@
       "id": "pdoomtracker",
       "name": "p(doom) Tracker",
       "category": "Expert & Public Survey Index",
-      "value_display": "22%",
-      "exact_value": 22.5,
+      "value_display": "20%",
+      "exact_value": 20.0,
       "rating": "High Transparency \u00b7 Hourly API",
       "transparency": "High (CC BY 4.0, every quote linked)",
       "frequency": "Daily / Hourly API",
       "horizon": "Long-range & event-tied",
       "status": "live",
-      "last_updated": "2026-12-28",
+      "last_updated": "2026-12-29",
       "url": "https://pdoomtracker.com/",
       "data_url": "https://pdoomtracker.com/api/v1/index",
       "methodology_url": "https://pdoomtracker.com/methodology/",
-      "description": "Median of 5 group medians (33 counted voices across safety researchers, policy, industry leaders, researchers, public)."
+      "description": "Median of 5 group medians (36 counted voices across safety researchers, policy, industry leaders, researchers, public)."
     },
     {
       "id": "dialofdoom",
@@ -1385,7 +1385,7 @@
       "frequency": "Daily (49 runs/day)",
       "horizon": "By Jan 1, 2050",
       "status": "live",
-      "last_updated": "2026-12-28",
+      "last_updated": "2026-12-29",
       "url": "https://dialofdoom.com/",
       "data_url": "https://dialofdoom.com/data/",
       "methodology_url": "https://dialofdoom.com/methodology/",
@@ -1402,7 +1402,7 @@
       "frequency": "Real-time",
       "horizon": "2030 / 2035 / 2040 / 2100",
       "status": "live",
-      "last_updated": "2026-12-28",
+      "last_updated": "2026-12-29",
       "url": "https://manifold.markets/jdilla/will-ai-wipe-out-humanity-before-th",
       "data_url": "https://api.manifold.markets/v0/market/mZoOercJWPMFPM6XxKfI",
       "methodology_url": "https://manifold.markets/logan/will-ai-cause-human-extinction-befo",
@@ -1419,7 +1419,7 @@
       "frequency": "Daily",
       "horizon": "Verified historical & live events",
       "status": "live",
-      "last_updated": "2026-12-28",
+      "last_updated": "2026-12-29",
       "url": "https://pdoomstatus.com/",
       "data_url": "https://pdoomstatus.com/data.json",
       "methodology_url": "https://pdoomstatus.com/methodology/",
@@ -1446,14 +1446,14 @@
       "id": "polymarket",
       "name": "Polymarket AI Milestones",
       "category": "Real-Money Prediction Market",
-      "value_display": "1.1% AGI <2027",
-      "exact_value": 1.1,
+      "value_display": "1.2% AGI <2027",
+      "exact_value": 1.2,
       "rating": "Real-Money Liquidity \u00b7 Gamma API",
       "transparency": "High (public on-chain markets)",
       "frequency": "Real-time",
       "horizon": "Near-term milestones (2027)",
       "status": "live",
-      "last_updated": "2026-12-28",
+      "last_updated": "2026-12-29",
       "url": "https://polymarket.com/event/openai-announces-it-has-achieved-agi-before-2027",
       "data_url": "https://gamma-api.polymarket.com/events?slug=openai-announces-it-has-achieved-agi-before-2027",
       "methodology_url": "https://polymarket.com/",
@@ -1463,7 +1463,7 @@
   "metrics": [
     {
       "name": "p(doom) Tracker",
-      "value": "22%",
+      "value": "20%",
       "rating": "High Transparency \u00b7 Hourly API",
       "source": "https://pdoomtracker.com/"
     },
@@ -1507,8 +1507,8 @@
         "report_page": 9,
         "report": "ai-index-2026",
         "snapshot": {
-          "sha256": "182e72558099",
-          "date": "2026-12-28"
+          "sha256": "d5c6a41b373c",
+          "date": "2026-12-29"
         },
         "stale_since": null
       },
@@ -1523,8 +1523,8 @@
         "report_page": 9,
         "report": "ai-index-2026",
         "snapshot": {
-          "sha256": "182e72558099",
-          "date": "2026-12-28"
+          "sha256": "d5c6a41b373c",
+          "date": "2026-12-29"
         },
         "stale_since": null
       },
@@ -1539,8 +1539,8 @@
         "report_page": 128,
         "report": "ai-index-2026",
         "snapshot": {
-          "sha256": "aea3716439c3",
-          "date": "2026-12-28"
+          "sha256": "78f2be04ce2a",
+          "date": "2026-12-29"
         },
         "stale_since": null
       },
@@ -1555,8 +1555,8 @@
         "report_page": 128,
         "report": "ai-index-2026",
         "snapshot": {
-          "sha256": "aea3716439c3",
-          "date": "2026-12-28"
+          "sha256": "78f2be04ce2a",
+          "date": "2026-12-29"
         },
         "stale_since": null
       },
@@ -1571,8 +1571,8 @@
         "report_page": 362,
         "report": "ai-index-2026",
         "snapshot": {
-          "sha256": "921c39f0bda7",
-          "date": "2026-12-28"
+          "sha256": "f50b21f45353",
+          "date": "2026-12-29"
         },
         "stale_since": null
       },
@@ -1588,7 +1588,7 @@
         "report": "aisi-trends-2025",
         "snapshot": {
           "sha256": "cfe6640ec4d6",
-          "date": "2026-12-28"
+          "date": "2026-12-29"
         },
         "stale_since": null
       }
@@ -1800,6 +1800,12 @@
     ],
     "weekly_briefs": [
       {
+        "title": "p(doom) is 20% (-3): Anthropic tests a waiting period for AI that builds AI",
+        "url": "https://pdoomtracker.com/brief/8/",
+        "date": "2026-12-28",
+        "summary": "We said the next brief would come in early January. The number moved, so here it is early. The number: 20% Down from 22.5%, which we showed as 23%. That's now 1 in 5. See the tracker AI safety researchers: 72.5% (up from 70%) Government & policy: 50% AI industry leaders: 20% (down from 22.5%) AI & computer science rese"
+      },
+      {
         "title": "p(doom) is 23%: four states ask a judge to halt the most powerful AI",
         "url": "https://pdoomtracker.com/brief/7/",
         "date": "2026-12-24",
@@ -1822,12 +1828,6 @@
         "url": "https://pdoomtracker.com/brief/4/",
         "date": "2026-11-29",
         "summary": "The number: 16% Still about 1 in 6: 16.3%, the same as last week. No one joined the tracker or changed their number this week. See the tracker AI safety researchers: 80% AI industry leaders: 22.5% Public voices: 10% AI & computer science researchers: 9% Government & policy: not in the index yet (a group needs at least "
-      },
-      {
-        "title": "p(doom) is 16%: OpenAI's new model can speed up AI research, and UK testers have warnings",
-        "url": "https://pdoomtracker.com/brief/3/",
-        "date": "2026-11-23",
-        "summary": "The number: 16% Still about 1 in 6: 16.3%, the same as last week. This week's new numbers and a change to how we handle estimates with a time limit (more below) didn't move it. See the tracker AI safety researchers: 80% (up from 70%, because of the rule change below) AI industry leaders: 22.5% Public voices: 10% AI & c"
       }
     ]
   },
