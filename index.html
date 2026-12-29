@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>P(doom) Aggregate — Live AI Existential Risk &amp; Timeline Tracker</title>
   <meta name="description" content="Aggregated P(doom) index across human experts, 7 frontier AI models, prediction markets, and calibrated forecasters — with scenario toggles, horizon milestones, quotes, and live charts.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%23ff5a5a'/></svg>">
   <link rel="stylesheet" href="css/styles.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script src="js/model.js" defer></script>
@@ -14,22 +15,29 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>P(doom) Aggregate</span>
-        <span class="status-pill" id="top-status">Loading live sources…</span>
-      </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html" class="active">Dashboard</a>
-        <a href="graphs.html">Graphs &amp; Divergences</a>
-        <a href="#scenarios-section">Scenarios</a>
-        <a href="#signals-section">Compute &amp; Signals</a>
-        <a href="#quotes-section">Latest Quotes</a>
-        <a href="#sources-section">Sources</a>
-        <button type="button" class="info-btn info-btn-pill" id="nav-info-btn" aria-label="Open methodology and assessment details">
+      <div class="topbar-brand-row">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">P(doom) Aggregate</span>
+          <span class="status-pill" id="top-status">Syncing…</span>
+        </div>
+        <button type="button" class="info-btn info-btn-pill nav-info-mobile" data-open-main-info aria-label="Open methodology and assessment details">
           <span class="i-glyph" aria-hidden="true">i</span> Details
         </button>
-      </nav>
+      </div>
+      <div class="topbar-controls">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html" class="active">Dashboard</a>
+          <a href="graphs.html">Graphs</a>
+          <a href="#scenarios-section">Scenarios</a>
+          <a href="#signals-section">Compute &amp; Signals</a>
+          <a href="#quotes-section">Quotes</a>
+          <a href="#sources-section">Sources</a>
+        </nav>
+        <button type="button" class="info-btn info-btn-pill nav-info-desktop" id="nav-info-btn" aria-label="Open methodology and assessment details">
+          <span class="i-glyph" aria-hidden="true">i</span> Details
+        </button>
+      </div>
     </div>
   </header>
 
@@ -39,7 +47,7 @@
       <article class="card hero-card">
         <div>
           <div class="card-kicker-row">
-            <span class="kicker">Aggregated P(doom) Index</span>
+            <span class="kicker">P(doom) Index</span>
             <span class="mode-badge" id="mode-badge">Balanced Aggregate</span>
           </div>
           <div class="big-number-row" style="margin-top:10px;">
@@ -70,7 +78,7 @@
             </div>
           </div>
           <div class="year-risk-box">
-            <span class="yr-label">P(doom) by Year</span>
+            <span class="yr-label" id="year-risk-label">P(doom) by Year</span>
             <span class="yr-val" id="year-risk-val">--%</span>
           </div>
         </div>
@@ -94,13 +102,15 @@
       </div>
 
       <div class="card controls-card">
-        <div class="preset-row">
-          <span class="kicker" style="margin-right:4px;">Quick Presets:</span>
-          <button type="button" class="preset-btn active" data-preset="default">Balanced Default</button>
-          <button type="button" class="preset-btn" data-preset="extinction">Strict Extinction Only</button>
-          <button type="button" class="preset-btn" data-preset="news">With Latest News Shock (+11 pts)</button>
-          <button type="button" class="preset-btn" data-preset="safety">AI Safety Researchers Only</button>
-          <button type="button" class="preset-btn" data-preset="markets">Markets &amp; Pro Forecasters Only</button>
+        <div class="preset-block">
+          <span class="kicker">Quick Presets</span>
+          <div class="preset-row">
+            <button type="button" class="preset-btn active" data-preset="default">Balanced Default</button>
+            <button type="button" class="preset-btn" data-preset="extinction">Strict Extinction Only</button>
+            <button type="button" class="preset-btn" data-preset="news">With Latest News (+11 pts)</button>
+            <button type="button" class="preset-btn" data-preset="safety">AI Safety Only</button>
+            <button type="button" class="preset-btn" data-preset="markets">Markets &amp; Pros Only</button>
+          </div>
         </div>
 
         <div class="toggle-columns">
@@ -133,7 +143,7 @@
               <strong>Historical P(doom) Trajectory</strong>
               <div class="section-sub">Recalculates every past day under your active scenario toggles</div>
             </div>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="chart-controls">
               <label class="check-inline">
                 <input type="checkbox" id="show-source-lines" checked>
                 Source lines
@@ -211,15 +221,15 @@
       </div>
       <div class="three-col">
         <article class="card">
-          <h3 style="margin:0 0 10px;">Compute &amp; Model Releases</h3>
+          <h3 class="card-title-sm">Compute &amp; Model Releases</h3>
           <div id="compute-context-body">Loading compute data…</div>
         </article>
         <article class="card">
-          <h3 style="margin:0 0 10px;">Safety &amp; Transparency Benchmarks</h3>
+          <h3 class="card-title-sm">Safety &amp; Transparency Benchmarks</h3>
           <div id="benchmarks-context-body">Loading benchmarks…</div>
         </article>
         <article class="card">
-          <h3 style="margin:0 0 10px;">Recent Incidents &amp; Weekly Briefs</h3>
+          <h3 class="card-title-sm">Recent Incidents &amp; Weekly Briefs</h3>
           <div id="incidents-context-body">Loading signals…</div>
         </article>
       </div>
@@ -236,13 +246,15 @@
 
       <div class="quotes-controls">
         <input type="search" class="search-input" id="quote-search" placeholder="Search person, model, org, or quote…" aria-label="Search quotes">
-        <button type="button" class="preset-btn active" data-quote-filter="highlights">Latest Mix</button>
-        <button type="button" class="preset-btn" data-quote-filter="all">All (Newest)</button>
-        <button type="button" class="preset-btn" data-quote-filter="human">Human Experts</button>
-        <button type="button" class="preset-btn" data-quote-filter="safety">Safety Researchers</button>
-        <button type="button" class="preset-btn" data-quote-filter="leaders">Industry &amp; Policy</button>
-        <button type="button" class="preset-btn" data-quote-filter="ai_model">AI Models</button>
-        <button type="button" class="preset-btn" data-quote-filter="signal">Incidents &amp; News</button>
+        <div class="quotes-filter-row">
+          <button type="button" class="preset-btn active" data-quote-filter="highlights">Latest Mix</button>
+          <button type="button" class="preset-btn" data-quote-filter="all">All (Newest)</button>
+          <button type="button" class="preset-btn" data-quote-filter="human">Human Experts</button>
+          <button type="button" class="preset-btn" data-quote-filter="safety">Safety Researchers</button>
+          <button type="button" class="preset-btn" data-quote-filter="leaders">Industry &amp; Policy</button>
+          <button type="button" class="preset-btn" data-quote-filter="ai_model">AI Models</button>
+          <button type="button" class="preset-btn" data-quote-filter="signal">Incidents &amp; News</button>
+        </div>
       </div>
 
       <div class="quotes-grid" id="quotes-grid"></div>

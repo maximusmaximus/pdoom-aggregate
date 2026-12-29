@@ -10,8 +10,20 @@
   let outcomesChart = null;
   let outcomesChartMode = null;
 
-  const baseGridColor = "rgba(148, 163, 184, 0.12)";
-  const baseTickColor = "#98a6c2";
+  const baseGridColor = "rgba(148, 163, 184, 0.14)";
+  const baseTickColor = "#b0bdd6";
+
+  function isNarrow() {
+    return typeof global.innerWidth === "number" && global.innerWidth < 560;
+  }
+
+  function compactAxisLabel(text) {
+    if (!isNarrow() || typeof text !== "string" || text.length <= 16) return text;
+    const words = text.split(/\s+/);
+    if (words.length <= 1) return text;
+    const mid = Math.ceil(words.length / 2);
+    return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
+  }
 
   function renderHistoryChart(canvas, series, state) {
     if (!canvas || typeof Chart === "undefined") return;
@@ -32,9 +44,10 @@
     ];
 
     if (state.showSourceLines) {
+      const compact = isNarrow();
       if (series.some((d) => d.human_experts != null)) {
         datasets.push({
-          label: "Human Experts (p(doom) Tracker)",
+          label: compact ? "Experts" : "Human Experts (p(doom) Tracker)",
           data: series.map((d) => d.human_experts),
           borderColor: "#a78bfa",
           borderWidth: 1.8,
@@ -45,7 +58,7 @@
       }
       if (series.some((d) => d.ai_models != null)) {
         datasets.push({
-          label: state.includeNews ? "AI Models (+News)" : "AI Models (Dial of Doom)",
+          label: compact ? (state.includeNews ? "AI (+News)" : "AI Models") : (state.includeNews ? "AI Models (+News)" : "AI Models (Dial of Doom)"),
           data: series.map((d) => d.ai_models),
           borderColor: "#38bdf8",
           borderWidth: 1.8,
@@ -56,7 +69,7 @@
       }
       if (series.some((d) => d.markets != null)) {
         datasets.push({
-          label: "Markets (Manifold 2100)",
+          label: compact ? "Markets" : "Markets (Manifold 2100)",
           data: series.map((d) => d.markets),
           borderColor: "#22c55e",
           borderWidth: 1.6,
@@ -67,7 +80,7 @@
       }
       if (series.some((d) => d.forecasters != null)) {
         datasets.push({
-          label: "Metaculus Pros",
+          label: compact ? "Pros" : "Metaculus Pros",
           data: series.map((d) => d.forecasters),
           borderColor: "#f59e0b",
           borderWidth: 1.4,
@@ -107,7 +120,7 @@
         },
         scales: {
           x: {
-            ticks: { color: baseTickColor, maxTicksLimit: 8, font: { size: 11 } },
+            ticks: { color: baseTickColor, maxTicksLimit: isNarrow() ? 5 : 8, font: { size: 11 } },
             grid: { color: baseGridColor },
           },
           y: {
@@ -219,7 +232,7 @@
   function renderDivergenceChart(canvas, currentData, state) {
     if (!canvas || typeof Chart === "undefined") return;
     const lenses = currentData.lenses || [];
-    const labels = lenses.map((l) => l.name);
+    const labels = lenses.map((l) => compactAxisLabel(l.name));
     const values = lenses.map((l) => {
       if (!state.lenses[l.id]) return 0;
       if (l.id === "dialofdoom" && state.includeNews) {
@@ -276,7 +289,7 @@
             grid: { color: baseGridColor },
           },
           y: {
-            ticks: { color: "#e2e8f0", font: { size: 11 } },
+            ticks: { color: "#e2e8f0", autoSkip: false, font: { size: 11 } },
             grid: { display: false },
           },
         },
@@ -340,7 +353,7 @@
         })),
       ];
 
-      labels = rows.map((r) => r.name);
+      labels = rows.map((r) => compactAxisLabel(r.name));
       datasets = outcomeDefs.map((od) => ({
         label: od.label,
         data: rows.map((r) => (r.scenarios && r.scenarios[od.key]) || 0),
@@ -365,6 +378,33 @@
     outcomesChartMode = mode;
 
     const isHorizontal = mode === "models";
+    const xScale = isHorizontal
+      ? {
+          stacked: true,
+          min: 0,
+          max: 102,
+          ticks: { color: baseTickColor, stepSize: 25, callback: (v) => (v <= 100 ? `${v}%` : "") },
+          grid: { color: baseGridColor },
+        }
+      : {
+          stacked: true,
+          ticks: { color: baseTickColor, maxTicksLimit: isNarrow() ? 5 : 8 },
+          grid: { color: baseGridColor },
+        };
+    const yScale = isHorizontal
+      ? {
+          stacked: true,
+          ticks: { color: "#e2e8f0", autoSkip: false, font: { size: 11 } },
+          grid: { display: false },
+        }
+      : {
+          stacked: true,
+          min: 0,
+          max: 102,
+          ticks: { color: baseTickColor, stepSize: 25, callback: (v) => (v <= 100 ? `${v}%` : "") },
+          grid: { color: baseGridColor },
+        };
+
     outcomesChart = new Chart(canvas.getContext("2d"), {
       type: "bar",
       data: { labels, datasets },
@@ -386,27 +426,8 @@
           },
         },
         scales: {
-          x: {
-            stacked: true,
-            min: isHorizontal ? 0 : undefined,
-            max: isHorizontal ? 105 : undefined,
-            ticks: {
-              color: baseTickColor,
-              maxTicksLimit: isHorizontal ? 6 : 8,
-              callback: isHorizontal ? (v) => `${v}%` : undefined,
-            },
-            grid: { color: baseGridColor },
-          },
-          y: {
-            stacked: true,
-            min: isHorizontal ? undefined : 0,
-            max: isHorizontal ? undefined : 105,
-            ticks: {
-              color: isHorizontal ? "#e2e8f0" : baseTickColor,
-              callback: isHorizontal ? undefined : (v) => `${v}%`,
-            },
-            grid: { color: baseGridColor },
-          },
+          x: xScale,
+          y: yScale,
         },
       },
     });

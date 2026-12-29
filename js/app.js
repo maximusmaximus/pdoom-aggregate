@@ -150,7 +150,8 @@
 
     const topStatus = document.getElementById("top-status");
     if (topStatus) {
-      topStatus.textContent = `Updated ${currentData.updated} · ${currentData.sources.length} Live Sources`;
+      const compactDate = String(currentData.updated || "").replace(/^\d{4}-/, "");
+      topStatus.textContent = `${compactDate} · ${currentData.sources.length} live`;
     }
 
     const centralEl = document.getElementById("central-pct");
@@ -182,7 +183,7 @@
     if (asofEl) {
       const activeCount = Object.values(state.lenses).filter(Boolean).length;
       const scenCount = Object.values(state.scenarios).filter(Boolean).length;
-      asofEl.textContent = `As of ${currentData.updated} · ${activeCount}/${currentData.lenses.length} cohorts & ${scenCount}/4 scenarios active`;
+      asofEl.textContent = `Updated ${currentData.updated} · ${activeCount}/${currentData.lenses.length} cohorts · ${scenCount}/4 scenarios`;
     }
 
     const pillarEl = document.getElementById("pillar-strip");
@@ -209,6 +210,8 @@
     if (yrNumEl && selectedHorizon) {
       yrNumEl.textContent = String(selectedHorizon.year);
       document.getElementById("year-countdown").textContent = selectedHorizon.countdown_label;
+      const yrLbl = document.getElementById("year-risk-label");
+      if (yrLbl) yrLbl.textContent = `P(doom) by ${selectedHorizon.year}`;
       document.getElementById("year-risk-val").textContent = `${selectedHorizon.adjusted_risk_pct}%`;
       document.getElementById("year-headline").textContent = selectedHorizon.headline;
       document.getElementById("year-events").innerHTML = (selectedHorizon.expected_events || [])
@@ -336,7 +339,7 @@
           (r) => `
           <div class="signal-item">
             <div>
-              <a href="${safeUrl(r.source_url)}" target="_blank" rel="noopener"><strong>${esc(r.title)}</strong> ↗</a>
+              <div class="signal-item-title"><a href="${safeUrl(r.source_url)}" target="_blank" rel="noopener"><strong>${esc(r.title)}</strong> ↗</a></div>
               <div class="signal-meta">${esc(r.date)} · ${esc(r.org || r.data_source)}</div>
             </div>
           </div>`
@@ -361,7 +364,7 @@
           (b, idx) => `
           <div class="signal-item">
             <div>
-              <strong>${esc(b.topic)}</strong>: <span style="color:var(--accent);font-weight:700;">${esc(b.figure)}</span>
+              <div class="signal-item-title"><strong>${esc(b.topic)}</strong>: <span style="color:var(--accent);font-weight:700;">${esc(b.figure)}</span></div>
               <div class="signal-meta"><a href="${safeUrl(b.source_url)}" target="_blank" rel="noopener">${esc(b.source_title || "Report")} ↗</a></div>
             </div>
             <button type="button" class="info-btn" data-info-benchmark="${idx}" aria-label="Details for ${esc(b.topic)}">i</button>
@@ -376,7 +379,7 @@
         (sig) => `
         <div class="signal-item">
           <div>
-            <a href="${safeUrl(sig.report_url || sig.cite_url)}" target="_blank" rel="noopener"><strong>${esc(sig.title)}</strong> ↗</a>
+            <div class="signal-item-title"><a href="${safeUrl(sig.report_url || sig.cite_url)}" target="_blank" rel="noopener"><strong>${esc(sig.title)}</strong> ↗</a></div>
             <div class="signal-meta">${esc(sig.date)} · AIID #${esc(sig.incident_id)} · ${esc((sig.developers || []).join(", "))}</div>
           </div>
         </div>`
@@ -385,7 +388,7 @@
         (br) => `
         <div class="signal-item">
           <div>
-            <a href="${safeUrl(br.url)}" target="_blank" rel="noopener"><strong>${esc(br.title)}</strong> ↗</a>
+            <div class="signal-item-title"><a href="${safeUrl(br.url)}" target="_blank" rel="noopener"><strong>${esc(br.title)}</strong> ↗</a></div>
             <div class="signal-meta">${esc(br.date)} · p(doom) Tracker Weekly Brief</div>
           </div>
         </div>`
@@ -409,7 +412,7 @@
               </div>
               <button type="button" class="info-btn" data-info-milestone="${esc(m.id)}" aria-label="Details for ${esc(m.label)}">i</button>
             </div>
-            <strong>${esc(m.label)}</strong>
+            <div class="milestone-label">${esc(m.label)}</div>
             <div class="milestone-band">${delta != null ? `In ~${delta} yrs · ` : ""}10–90%: ${m.p10_year || "?"}–${m.p90_year || "?"}</div>
             <div class="section-sub">${esc(m.description)}</div>
           </div>`;
@@ -424,9 +427,9 @@
           const val = state.includeNews && m.with_news_pct != null ? m.with_news_pct : m.doomsday_pct;
           return `
           <div class="bar-row">
-            <span title="${esc(m.model)}">${esc(m.model.split("/").pop())}</span>
+            <span class="bar-name" title="${esc(m.model)}">${esc(m.model.split("/").pop())}</span>
             <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, val || 0)}%"></div></div>
-            <strong>${val}%</strong>
+            <strong class="bar-pct">${val}%</strong>
           </div>`;
         })
         .join("");
@@ -442,9 +445,9 @@
         .map(
           (a) => `
           <div class="bar-row">
-            <span title="${esc(a.text)}">${esc(a.text.replace(/^Will cause extinction,\s*/i, ""))}</span>
+            <span class="bar-name" title="${esc(a.text)}">${esc(a.text.replace(/^Will cause extinction,\s*/i, ""))}</span>
             <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, (a.probability_pct || 0) * 4)}%"></div></div>
-            <strong>${a.probability_pct}%</strong>
+            <strong class="bar-pct">${a.probability_pct}%</strong>
           </div>`
         )
         .join("");
@@ -485,13 +488,14 @@
         <div>
           <div class="quote-head">
             <div>
+              <div class="kicker" style="margin-bottom:3px;">${esc(q.category_label)}</div>
               <div class="quote-author">${esc(q.author)}</div>
-              <div class="quote-role">${esc(q.role || q.category_label)}${q.org ? ` · ${esc(q.org)}` : ""}</div>
+              ${q.role || q.org ? `<div class="quote-role">${esc(q.role || "")}${q.role && q.org ? " · " : ""}${esc(q.org || "")}</div>` : ""}
             </div>
             <span class="quote-est ${esc(q.kind)}">${esc(q.estimate || q.category_label)}</span>
           </div>
-          <p class="quote-body" style="margin-top:10px;">“${esc(q.quote)}”</p>
-          ${q.note ? `<p class="section-sub" style="margin-top:8px;">${esc(q.note)}</p>` : ""}
+          <p class="quote-body">“${esc(q.quote)}”</p>
+          ${q.note ? `<p class="quote-note">${esc(q.note)}</p>` : ""}
         </div>
         <div class="quote-foot">
           <span>${esc(q.date || "Dated")} · ${esc(q.horizon)}</span>
@@ -523,15 +527,18 @@
             <span class="kicker">${esc(s.category)}</span>
             <span class="status-pill">${esc(s.status)} · ${esc(s.last_updated)}</span>
           </div>
-          <h3 style="margin:8px 0 4px;">${esc(s.name)}</h3>
-          <div style="font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:6px;">${esc(s.value_display)}</div>
+          <h3 class="source-title">${esc(s.name)}</h3>
+          <div class="source-value">${esc(s.value_display)}</div>
           <p class="section-sub">${esc(s.description)}</p>
-          <p class="section-sub" style="margin-top:6px;"><strong>Rating:</strong> ${esc(s.rating)} · <strong>Horizon:</strong> ${esc(s.horizon)}</p>
+          <div class="source-meta-list">
+            <div><span>Rating</span><strong>${esc(s.rating)}</strong></div>
+            <div><span>Horizon</span><strong>${esc(s.horizon)}</strong></div>
+          </div>
         </div>
         <div class="source-links">
-          <a href="${safeUrl(s.url)}" target="_blank" rel="noopener">Website ↗</a>
-          <a href="${safeUrl(s.data_url)}" target="_blank" rel="noopener">Live API / Data ↗</a>
-          <a href="${safeUrl(s.methodology_url)}" target="_blank" rel="noopener">Methodology ↗</a>
+          <a class="source-tag" href="${safeUrl(s.url)}" target="_blank" rel="noopener">Website ↗</a>
+          <a class="source-tag" href="${safeUrl(s.data_url)}" target="_blank" rel="noopener">Live API / Data ↗</a>
+          <a class="source-tag" href="${safeUrl(s.methodology_url)}" target="_blank" rel="noopener">Methodology ↗</a>
         </div>
       </article>`
       )

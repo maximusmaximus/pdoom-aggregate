@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>P(doom) Graphs &amp; Historical Trends</title>
   <meta name="description" content="Interactive historical P(doom) trajectory, target-year risk curve, and cohort divergence charts with live scenario toggles.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%23ff5a5a'/></svg>">
   <link rel="stylesheet" href="css/styles.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script src="js/model.js" defer></script>
@@ -14,43 +15,52 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>P(doom) Aggregate</span>
-        <span class="status-pill" id="top-status">Loading…</span>
-      </div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Dashboard</a>
-        <a href="graphs.html" class="active">Graphs &amp; Divergences</a>
-        <button type="button" class="info-btn info-btn-pill" id="nav-info-btn" aria-label="Open methodology and calculation details">
+      <div class="topbar-brand-row">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">P(doom) Aggregate</span>
+          <span class="status-pill" id="top-status">Syncing…</span>
+        </div>
+        <button type="button" class="info-btn info-btn-pill nav-info-mobile" data-open-main-info aria-label="Open methodology and assessment details">
           <span class="i-glyph" aria-hidden="true">i</span> Details
         </button>
-      </nav>
+      </div>
+      <div class="topbar-controls">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Dashboard</a>
+          <a href="graphs.html" class="active">Graphs &amp; Divergences</a>
+        </nav>
+        <button type="button" class="info-btn info-btn-pill nav-info-desktop" id="nav-info-btn" aria-label="Open methodology and assessment details">
+          <span class="i-glyph" aria-hidden="true">i</span> Details
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <section class="section">
-      <div class="section-header">
+      <div class="section-header section-header-split">
         <div>
-          <h1 class="section-title" style="font-size:1.75rem;">Historical &amp; Horizon Analytics</h1>
+          <h1 class="section-title" style="font-size:clamp(1.35rem, 3vw, 1.75rem);">Historical &amp; Horizon Analytics</h1>
           <p class="section-sub" id="asof-line">Loading multi-source daily history…</p>
         </div>
         <div class="big-number-row">
-          <span class="big-pct" style="font-size:2.6rem;" id="central-pct">--%</span>
+          <span class="big-pct" style="font-size:clamp(2.1rem, 5vw, 2.7rem);" id="central-pct">--%</span>
           <span class="big-odds" id="central-plain">—</span>
           <button type="button" class="info-btn info-btn-lg" id="open-main-info" aria-label="Open calculation details">i</button>
         </div>
       </div>
 
       <div class="card controls-card" style="margin-bottom:20px;">
-        <div class="preset-row">
-          <span class="kicker" style="margin-right:4px;">Scenarios &amp; Presets:</span>
-          <button type="button" class="preset-btn active" data-preset="default">Balanced Default</button>
-          <button type="button" class="preset-btn" data-preset="extinction">Strict Extinction Only</button>
-          <button type="button" class="preset-btn" data-preset="news">With Latest News Shock (+11 pts)</button>
-          <button type="button" class="preset-btn" data-preset="safety">AI Safety Only</button>
-          <button type="button" class="preset-btn" data-preset="markets">Markets &amp; Pros Only</button>
+        <div class="preset-block">
+          <span class="kicker">Scenarios &amp; Presets</span>
+          <div class="preset-row">
+            <button type="button" class="preset-btn active" data-preset="default">Balanced Default</button>
+            <button type="button" class="preset-btn" data-preset="extinction">Strict Extinction Only</button>
+            <button type="button" class="preset-btn" data-preset="news">With Latest News (+11 pts)</button>
+            <button type="button" class="preset-btn" data-preset="safety">AI Safety Only</button>
+            <button type="button" class="preset-btn" data-preset="markets">Markets &amp; Pros Only</button>
+          </div>
         </div>
         <div class="toggle-columns">
           <div>
@@ -70,7 +80,7 @@
             <strong>Daily P(doom) History Across Synced Sources</strong>
             <div class="section-sub">Recomputed dynamically for every historical day as you toggle scenarios or cohorts</div>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="chart-controls">
             <label class="check-inline">
               <input type="checkbox" id="show-source-lines" checked>
               Show individual sources
